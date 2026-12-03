@@ -13,7 +13,7 @@ El estado vive en el ticket, en la línea `Estado`. Solo estos valores:
 | `in-progress` | Rol dueño | Al empezar. También cuando calidad, seguridad o QA devuelven el ticket con cambios. |
 | `in-review` | Rol dueño | Su parte está lista y, si el ticket exige `scripts/verify.sh`, la línea `RESULT:` ya está pegada. No hay commit. |
 | `ready-for-test` | Calidad, o seguridad si el ticket la exige | Las compuertas de revisión que el ticket lista ya pasaron. |
-| `done` | CI | El PR está abierto y sus checks están en verde, o el PR no tiene checks. |
+| `done` | Leo, o Lía si `ci` es no | El PR está abierto. Con `ci` en sí, los checks están en verde. Con `ci` en no, Lía anota "sin checks" y cierra. |
 | `blocked` | Cualquier rol | No puede seguir. La notificación dice qué pasa y por qué. Solo el arquitecto lo saca de `blocked`. |
 
 No se inventan estados. Git, QA y una compuerta que aprueba sin ser la última
@@ -30,7 +30,7 @@ El arquitecto las escribe en el ticket. Cada una la ejecuta un solo rol.
 | `seguridad` | Nora (`/nora`) | Auth, sesión, borrado de cuenta, Supabase, RLS, secretos, o SDK de Google, Facebook o Apple. |
 | `qa` | Rita (`/rita`) | Hay escenario Gherkin, pantalla, o un doc de diseño que comparar con el flow. |
 | `git` | Lía (`/lia`) | Hay algo que publicar. |
-| `ci` | Leo (`/leo`) | Siempre después del PR. |
+| `ci` | Leo (`/leo`) | El repo tiene `.github/workflows/`. Hoy no tiene, así que `ci` es no. |
 
 Un ticket con **Rol:** Iris existe cuando la pantalla todavía no está en
 `docs/design/SCREENS.md` o el pedido trae un cambio visual. Lina
@@ -48,8 +48,9 @@ to-do → in-progress → in-review → ready-for-test → done
 ```
 
 Calidad, con seguridad pendiente, deja el ticket en `in-review`. Rita acepta
-y Lía publica sin salir de `ready-for-test`. Leo lo pasa a `done`, o a
-`blocked` si un check falla.
+y el ticket sigue en `ready-for-test`. Si `ci` es no, Lía publica y lo pasa
+a `done` con "sin checks". Si `ci` es sí, Lía deja el PR abierto en
+`ready-for-test` y Leo lo pasa a `done`, o a `blocked` si un check falla.
 
 ## Un archivo por ticket
 
@@ -111,7 +112,7 @@ Dos agentes en el mismo directorio se pisan la rama.
 | Nara, Lina, Noa, Iris, y Clara cuando el ticket es suyo y toca código | Crea el worktree del ticket y trabaja solo ahí. |
 | Vera, Nora, Rita, Lía | Entran a ese mismo worktree, de una en una. No crean otro: la revisión y el commit son el árbol que dejó el dueño. |
 | Leo | Ninguno. Lee los checks del PR. |
-| Clara, mientras orquesta | Se queda en el checkout principal y solo toca `workspace/`. |
+| Clara, mientras orquesta | No cambia la rama del checkout principal. Lee y actualiza el ticket, el Encargo, la notificación y la fila del índice dentro del worktree de ese id. |
 
 Ruta, al lado del clone: `../Booqi-wt/<id>`. Rama: `feature/<id>-<slug>`, desde
 `origin/main`. El brief de Clara nombra esa ruta. Ahí se copia
@@ -121,6 +122,18 @@ T-014 y T-015 no van a la vez. Los dos pueden necesitar
 `gradle/libs.versions.toml`, y ese archivo es de Clara, así que T-015
 depende de T-014 y no abre worktree hasta que ese ticket esté en `done`.
 T-011 tampoco abre el suyo antes.
+
+## Dónde está el ticket vivo
+
+Mientras el ticket no está `done`, la copia que manda es la de
+`../Booqi-wt/<id>/`. El checkout principal se queda en la rama en la que
+estaba y no muestra los cambios de estado: el dueño y las compuertas
+escriben ahí, en el worktree.
+
+Clara lee el ticket, `## Encargo` y la notificación en
+`../Booqi-wt/<id>/workspace/`. La fila de `backlog/INDEX.md` la actualiza
+en ese mismo worktree, para que el commit de Lía la lleve. No espera a ver
+el cambio en el árbol donde está parado el tablero.
 
 ## Encargo
 
@@ -142,5 +155,6 @@ plan.
 ```
 
 Si `## Encargo` no te nombra, no empiezas: notificas `blocked` con el motivo
-"encargo ausente". Una compuerta en `no` no recibe Encargo. Leo, al cerrar,
-borra el Encargo y deja escrito "cerrado".
+"encargo ausente". Una compuerta en `no` no recibe Encargo. Quien cierra el
+ticket (Leo, o Lía cuando `ci` es no) borra el Encargo y deja escrito
+"cerrado".

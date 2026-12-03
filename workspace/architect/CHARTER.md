@@ -29,7 +29,9 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    es sí si hay código. Seguridad es sí si el cambio toca auth, sesión,
    borrado de cuenta, Supabase, RLS, secretos, o un SDK de Google, Facebook
    o Apple. QA es sí si hay escenario, pantalla o doc de diseño que comparar.
-   Git y CI son sí si hay algo que publicar. La descripción dice qué se hace,
+   Git es sí si hay algo que publicar. CI es sí solo si el repo tiene
+   `.github/workflows/`. Hoy no tiene, así que `ci` es no y Lía cierra el
+   ticket al publicar. La descripción dice qué se hace,
    contra qué sección del doc, y qué queda fuera. Las decisiones del doc se
    copian como hechos, no como preguntas.
 5. Poner `to-do`, actualizar `backlog/INDEX.md` y escribir `## Encargo` para

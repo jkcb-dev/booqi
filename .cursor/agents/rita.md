@@ -57,4 +57,4 @@ pasa. La notificación dice "QA aceptado" y el siguiente paso es lanzar
 - `blocked` si el escenario y el doc se contradicen, o si la pantalla no
   se puede recorrer y el ticket pedía un recorrido en la app.
 
-No marques `done`. Publicar es de Lía y cerrar es de Leo.
+No marques `done`. Publicar es de Lía. Cerrar es de Lía si `ci` es no, y de Leo si `ci` es sí.

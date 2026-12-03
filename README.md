@@ -26,8 +26,8 @@ Agent work is tracked as one markdown ticket per task under
 (github.com/jkcb-dev/booqi/issues) remain the public record when a PR closes one.
 Roles, invoked by the name they chose, in [`.cursor/agents/`](.cursor/agents/):
 `/clara`, `/nara`, `/lina`, `/noa`, `/iris`, `/vera`, `/nora`, `/rita`,
-`/lia` (Lía), and `/leo`. Lía is the only one who commits and pushes. Leo is
-the only one who sets `done`.
+`/lia` (Lía), and `/leo`. Lía is the only one who commits and pushes. Leo sets
+`done` when the ticket's CI gate is on. With that gate off, Lía sets `done`.
 Branching follows GitHub Flow: one `feature/<ticket>-<slug>` branch per ticket,
 PR into `main`. Agents do not commit to `main` and do not merge the PR.
 

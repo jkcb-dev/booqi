@@ -8,7 +8,7 @@
 - **Doc:** docs/DATABASE.md; docs/ARCHITECTURE.md
 - **Verificación:** `scripts/verify.sh core/database data domain`
 - **Worktree:** `../Booqi-wt/T-014`, rama `feature/T-014-esquema-local`, desde `origin/main`. No compartir el turno con T-015.
-- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: sí
+- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: no
 - **Origen:** BACKLOG.md
 
 ## Descripción

@@ -7,7 +7,7 @@
 - **Bloquea:** ninguno
 - **Doc:** docs/domain/customer-flow.md § Grupo N
 - **Verificación:** `scripts/verify.sh domain data`
-- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: sí
+- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: no
 
 ## Descripción
 

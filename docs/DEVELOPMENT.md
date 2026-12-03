@@ -10,7 +10,8 @@ The agent workbench lives in [`workspace/`](../workspace/README.md). The archite
 turns a request into one markdown ticket per task; every role moves that ticket
 through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
 `blocked`) and writes a notification. Only Lía (`/lia`) commits, pushes, and
-opens the PR. Only Leo (`/leo`) sets `done`. Nobody merges the PR.
+opens the PR. Leo (`/leo`) sets `done` when the ticket's `ci` gate is yes.
+When that gate is no, Lía sets `done` and writes "sin checks". Nobody merges the PR.
 
 The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
 Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name

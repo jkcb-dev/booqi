@@ -8,7 +8,7 @@
 - **Doc:** docs/domain/customer-flow.md § Grupo 3; BACKLOG.md § Feature: My Bookings
 - **Verificación:** `scripts/verify.sh domain data`
 - **Worktree:** `../Booqi-wt/T-011`, rama `feature/T-011-historial-offline`. No se crea hasta que T-014 esté en `done`.
-- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: sí
+- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: no
 - **Origen:** BACKLOG.md
 
 ## Descripción
