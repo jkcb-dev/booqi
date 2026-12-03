@@ -8,7 +8,7 @@ ticket y dejando una notificación.
 ## Quién hace qué
 
 Son subagentes de Cursor en [`.cursor/agents/`](../.cursor/agents). Se invocan
-por nombre (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
+por id (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
 `inherit`: usan el mismo modelo que quien los delega.
 
 El nombre es para hablarles. El id entre paréntesis es el subagente.
