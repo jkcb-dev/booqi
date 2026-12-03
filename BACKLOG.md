@@ -1,8 +1,9 @@
 # Booqi Backlog (historical)
 
-**Superseded by GitHub Issues** (github.com/jkcb-dev/booqi/issues) as of 2026-08-11 — every
-unchecked item below was converted to an issue with `role:*`/`feature:*` labels. New tickets go to
-Issues, not this file. Kept as-is for the historical record of what got scaffolded and why.
+**Ordenado en la mesa** (`workspace/backlog/INDEX.md`) el 2026-12-03. Este archivo
+queda como registro de cómo se escribió el andamiaje. Los tickets vivos están
+en `workspace/backlog/tickets/`. El código manda cuando una casilla de abajo
+quedó sin marcar y el trabajo ya está en el repo.
 
 **How to use this:**
 - One feature = one section. One role = one checklist item within it.

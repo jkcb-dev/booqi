@@ -1,17 +1,24 @@
 # Development Playbook
 
-Shared operational rules every role in `.claude/agents/` follows. Product rules live in
+Shared operational rules every role in `.cursor/agents/` follows. Product rules live in
 `docs/DOMAIN.md`, structure in `docs/ARCHITECTURE.md` — this file is the "how we actually work and
 what has bitten us" reference, so the role files can point here instead of repeating it.
 
 ## Running a role
 
-The `.claude/agents/booqi-*.md` files are **not** auto-registered as `subagent_type` values
-(verified: `Agent type 'booqi-domain-data' not found`). To run a role on a ticket, spawn a
-`general-purpose` agent with `model: sonnet`, and paste into the prompt: (1) the role file's full
-content, (2) the issue body, (3) the doc section it references, (4) the existing code patterns to
-match. Brief it on state you have **verified** (see "Dependency state" below), not state you assume.
-To run several roles at once, give each its own worktree (see "Parallel work in git worktrees").
+The agent workbench lives in [`workspace/`](../workspace/README.md). The architect
+turns a request into one markdown ticket per task; every role moves that ticket
+through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
+`blocked`) and writes a notification. Only Lía (`/lia`) commits, pushes, and
+opens the PR. Only Leo (`/leo`) sets `done`. Nobody merges the PR.
+
+The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
+Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
+(`/nara`, or the Task tool with that subagent type). The brief is the ticket
+path: the turn is that file's `## Encargo`, not a paste of the role. A
+subagent can launch the roles one level down; a role that was itself launched
+cannot launch the next gate, so Clara launches whoever `## Encargo` names. To run several roles at once, give each its own worktree
+(see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first
 
@@ -34,7 +41,13 @@ Then read only the files the graph pointed you to.
 
 ## Ticket flow and dependencies
 
-- One branch per ticket (`feature/<issue>-<slug>`), PR into `main`, never merge your own PR.
+The workbench copies this flow into markdown (`workspace/PROTOCOL.md`). A few
+rules change for agents: the ticket id is `T-001`, the branch is
+`feature/T-001-<slug>`, and a role other than Lía (`/lia`) does not create the
+branch, commit, or PR. Merging into `main` stays a human decision.
+
+- One branch per ticket (`feature/<issue>-<slug>`, or `feature/T-001-<slug>` on
+  the workbench), PR into `main`, never merge your own PR.
 - **Dependency state — check, don't assume.** Before branching, run `gh pr list` and
   `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, branch from
   that PR's branch and open the PR with that branch as base (say so, and note "retarget to `main`
@@ -50,17 +63,22 @@ Then read only the files the graph pointed you to.
   merge in dependency order.
 - **Close keywords are greedy.** Any `Closes/Fixes #N` in a PR body closes `#N`, even in a sentence
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
-- Feature wiring is a separate fast-follow PR owned by Architect (see `docs/ARCHITECTURE.md`
-  § Wiring a feature in). A `role:compose-ui` PR lists what Architect must add under a
-  "For Architect" heading and does not edit those files.
-- Doc/process-only changes (`docs/`, `.claude/agents/`, `README.md`) go straight to `main`; source
-  code goes through a PR.
+- Feature wiring is a separate ticket owned by Architect (see `docs/ARCHITECTURE.md`
+  § Wiring a feature in). A `role:compose-ui` ticket lists what Architect must add under
+  "Para el arquitecto" and does not edit those files. Lía (`/lia`) opens the wiring work as
+  its own PR after the UI PR is on `main`. Do not stack it.
+- A person may commit doc/process-only changes (`docs/`, `.cursor/agents/`,
+  `workspace/`, `README.md`) straight to `main`. The workbench does not: Lía (`/lia`)
+  opens a PR for those too. Source code always goes through a PR.
 
 ## Parallel work in git worktrees
 
 Several tickets can run at once, **one agent per git worktree** — never two agents in the same
-checkout (they switch branches under each other). With the Agent tool, pass
-`isolation: "worktree"`; by hand: `git worktree add ../Booqi-wt/<issue> -b feature/<issue>-<slug> origin/main`.
+checkout (they switch branches under each other). Who gets one is
+`workspace/PROTOCOL.md` § Worktrees: Nara, Lina, Noa, Iris, and Clara when she
+is implementing, create `../Booqi-wt/<ticket-id>`. Vera, Nora, Rita, and Lía
+reuse that directory, one at a time. Leo does not use a worktree. By hand:
+`git worktree add ../Booqi-wt/<ticket-id> -b feature/<ticket-id>-<slug> origin/main`.
 
 - **Pick a batch that doesn't touch the same files.** Fine: append-only registration lines
   (`domainModule`, `dataModule`, `providerModule`) and different docs sections. Not fine: two
