@@ -3,7 +3,7 @@
 Maps each `role:compose-ui`/`role:platform-integration` GitHub issue to its Figma screen(s), with
 the structural notes confirmed during the full design review (all 28 screens checked, 2 gaps
 found and fixed — see PR history / issue comments from that session). This exists so a
-`booqi-compose-ui` ticket has a concrete visual reference without needing to browse Figma itself —
+`lina` (`/lina`) ticket has a concrete visual reference without needing to browse Figma itself —
 the relevant details are captured here.
 
 Figma file: "Mobile Design System for Marketplace" (Figma Make). Screens are organized in three

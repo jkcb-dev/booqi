@@ -8,23 +8,22 @@ ticket y dejando una notificación.
 ## Quién hace qué
 
 Son subagentes de Cursor en [`.cursor/agents/`](../.cursor/agents). Se invocan
-por id (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
-`inherit`: usan el mismo modelo que quien los delega.
-
-El nombre es para hablarles. El id entre paréntesis es el subagente.
+por el nombre que eligieron: `/clara`, `/nara`, `/lina`, `/noa`, `/iris`,
+`/vera`, `/nora`, `/rita`, `/lia` y `/leo`. Lía se escribe sin tilde en el
+comando. El modelo es `inherit`: usan el mismo modelo que quien los delega.
 
 | Nombre | Rol | Responsabilidad |
 |---|---|---|
-| Clara ([`booqi-architect`](../.cursor/agents/booqi-architect.md)) | Arquitecta | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
-| Nara ([`booqi-domain-data`](../.cursor/agents/booqi-domain-data.md)) | Domain & Data | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
-| Lina ([`booqi-compose-ui`](../.cursor/agents/booqi-compose-ui.md)) | Compose UI | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
-| Noa ([`booqi-platform-integration`](../.cursor/agents/booqi-platform-integration.md)) | Platform Integration | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
-| Iris ([`booqi-design`](../.cursor/agents/booqi-design.md)) | Diseño | Actualiza `docs/design` desde una referencia que ya existe. No escribe Compose ni inventa pantallas. |
-| Vera ([`booqi-code-quality`](../.cursor/agents/booqi-code-quality.md)) | Calidad de código | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
-| Nora ([`booqi-security`](../.cursor/agents/booqi-security.md)) | Seguridad | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
-| Rita ([`booqi-qa`](../.cursor/agents/booqi-qa.md)) | QA | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
-| Lía ([`booqi-git-flow`](../.cursor/agents/booqi-git-flow.md)) | Git flow | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
-| Leo ([`booqi-ci`](../.cursor/agents/booqi-ci.md)) | CI | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
+| Clara ([`clara`](../.cursor/agents/clara.md)) | Arquitecta | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
+| Nara ([`nara`](../.cursor/agents/nara.md)) | Domain & Data | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
+| Lina ([`lina`](../.cursor/agents/lina.md)) | Compose UI | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
+| Noa ([`noa`](../.cursor/agents/noa.md)) | Platform Integration | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
+| Iris ([`iris`](../.cursor/agents/iris.md)) | Diseño | Actualiza `docs/design` desde una referencia que ya existe. No escribe Compose ni inventa pantallas. |
+| Vera ([`vera`](../.cursor/agents/vera.md)) | Calidad de código | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
+| Nora ([`nora`](../.cursor/agents/nora.md)) | Seguridad | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
+| Rita ([`rita`](../.cursor/agents/rita.md)) | QA | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
+| Lía ([`lia`](../.cursor/agents/lia.md)) | Git flow | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
+| Leo ([`leo`](../.cursor/agents/leo.md)) | CI | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
 todavía no cubre está en [`GAPS.md`](GAPS.md).

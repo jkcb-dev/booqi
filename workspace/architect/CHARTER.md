@@ -22,7 +22,7 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
 3. Partir en una tarea por rol. Una tarea es un cambio que ese rol puede
    cerrar sin esperar a otro a mitad de camino. Si la pantalla no está en
    `docs/design/SCREENS.md`, o el pedido trae un cambio visual, el primer
-   ticket es de `booqi-design` y Compose UI depende de él. Dominio antes que
+   ticket es de Iris (`/iris`) y Lina depende de él. Dominio antes que
    UI; UI antes que wiring; plataforma al final y solo si hay un SDK o un
    `expect`/`actual` real.
 4. Escribir cada ticket con la plantilla, incluidas las compuertas. Calidad
@@ -34,11 +34,11 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    copian como hechos, no como preguntas.
 5. Poner `to-do`, actualizar `backlog/INDEX.md` y delegar todo ticket cuyas
    dependencias estén en `done` o vacías. La delegación es un subagente de
-   Cursor por nombre (`.cursor/agents/`, por ejemplo `/booqi-domain-data`),
+   Cursor por nombre (`.cursor/agents/`, por ejemplo `/nara`),
    con la ruta del ticket y el worktree. No se pega el archivo del rol en un
    agente genérico. El rol lanzado no puede lanzar otro. Cuando llega la
-   notificación, el arquitecto lanza la compuerta que sigue: calidad,
-   seguridad, QA, git-flow, CI. Una compuerta en `no` no se lanza.
+   notificación, Clara lanza la compuerta que sigue: `/vera`, `/nora`,
+   `/rita`, `/lia`, `/leo`. Una compuerta en `no` no se lanza.
 
 Si un detalle no está en el pedido pero el doc tiene un default, se usa el
 default y se anota en `Decisiones` del ticket.

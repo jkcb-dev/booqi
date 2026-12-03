@@ -24,20 +24,20 @@ siguiente paso nombra al próximo rol.
 
 El arquitecto las escribe en el ticket. Cada una la ejecuta un solo rol.
 
-| Compuerta | Rol | Cuándo es sí |
+| Compuerta | Quién | Cuándo es sí |
 |---|---|---|
-| `calidad` | `booqi-code-quality` | Hay diff de código. |
-| `seguridad` | `booqi-security` | Auth, sesión, borrado de cuenta, Supabase, RLS, secretos, o SDK de Google, Facebook o Apple. |
-| `qa` | `booqi-qa` | Hay escenario Gherkin, pantalla, o un doc de diseño que comparar con el flow. |
-| `git` | `booqi-git-flow` | Hay algo que publicar. |
-| `ci` | `booqi-ci` | Siempre después del PR. |
+| `calidad` | Vera (`/vera`) | Hay diff de código. |
+| `seguridad` | Nora (`/nora`) | Auth, sesión, borrado de cuenta, Supabase, RLS, secretos, o SDK de Google, Facebook o Apple. |
+| `qa` | Rita (`/rita`) | Hay escenario Gherkin, pantalla, o un doc de diseño que comparar con el flow. |
+| `git` | Lía (`/lia`) | Hay algo que publicar. |
+| `ci` | Leo (`/leo`) | Siempre después del PR. |
 
-Un ticket con **Rol:** design existe cuando la pantalla todavía no está en
-`docs/design/SCREENS.md` o el pedido trae un cambio visual. Compose UI
-depende de ese ticket. Diseño no escribe Kotlin.
+Un ticket con **Rol:** Iris existe cuando la pantalla todavía no está en
+`docs/design/SCREENS.md` o el pedido trae un cambio visual. Lina
+depende de ese ticket. Iris no escribe Kotlin.
 
-Orden, cuando la compuerta es sí: dueño → calidad → seguridad → QA →
-git-flow → CI. Una compuerta en `no` no se lanza.
+Orden, cuando la compuerta es sí: dueño → Vera → Nora → Rita → Lía → Leo.
+Una compuerta en `no` no se lanza.
 
 ## Transiciones válidas
 
@@ -47,8 +47,8 @@ to-do → in-progress → in-review → ready-for-test → done
             └──────────────┘               └── in-progress | blocked
 ```
 
-Calidad, con seguridad pendiente, deja el ticket en `in-review`. QA acepta
-y git-flow publica sin salir de `ready-for-test`. CI lo pasa a `done`, o a
+Calidad, con seguridad pendiente, deja el ticket en `in-review`. Rita acepta
+y Lía publica sin salir de `ready-for-test`. Leo lo pasa a `done`, o a
 `blocked` si un check falla.
 
 ## Un archivo por ticket
@@ -92,7 +92,7 @@ dominio, ticket `blocked`).
 ## Qué no se hace en este protocolo
 
 - Ningún rol de implementación, ni diseño, ni calidad, ni seguridad, ni QA,
-  ni CI, hace `git commit`, `git push` ni abre un PR. Eso es solo git-flow,
+  ni CI, hace `git commit`, `git push` ni abre un PR. Eso es solo Lía (`/lia`),
   y solo con el ticket en `ready-for-test`, QA aceptado en `## QA`, y la
   línea `RESULT: OK` cuando el ticket la exige.
 - No se le pregunta a la persona por el plan, el reparto, el nombre de la rama

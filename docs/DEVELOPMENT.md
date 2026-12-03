@@ -9,18 +9,18 @@ what has bitten us" reference, so the role files can point here instead of repea
 The agent workbench lives in [`workspace/`](../workspace/README.md). The architect
 turns a request into one markdown ticket per task; every role moves that ticket
 through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
-`blocked`) and writes a notification. Only `booqi-git-flow` commits, pushes, and
-opens the PR. Only `booqi-ci` sets `done`. Nobody merges the PR.
+`blocked`) and writes a notification. Only Lía (`/lia`) commits, pushes, and
+opens the PR. Only Leo (`/leo`) sets `done`. Nobody merges the PR.
 
 The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
 Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
-(`/booqi-domain-data`, or the Task tool with that subagent type). The brief is
+(`/nara`, or the Task tool with that subagent type). The brief is
 the ticket path, the worktree, and decisions already verified (see "Dependency
 state" below) — not a paste of the role file, and not a generic agent. A
 subagent can launch the roles one level down; a role that was itself launched
 cannot launch the next gate, so the architect launches them when the
-notification arrives: code-quality, then security if the ticket says so, then
-QA, git-flow, and CI. To run several roles at once, give each its own worktree
+notification arrives: `/vera`, then `/nora` if the ticket says so, then
+`/rita`, `/lia`, and `/leo`. To run several roles at once, give each its own worktree
 (see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first
@@ -46,7 +46,7 @@ Then read only the files the graph pointed you to.
 
 The workbench copies this flow into markdown (`workspace/PROTOCOL.md`). A few
 rules change for agents: the ticket id is `T-001`, the branch is
-`feature/T-001-<slug>`, and a role other than git-flow does not create the
+`feature/T-001-<slug>`, and a role other than Lía (`/lia`) does not create the
 branch, commit, or PR. Merging into `main` stays a human decision.
 
 - One branch per ticket (`feature/<issue>-<slug>`, or `feature/T-001-<slug>` on
@@ -68,10 +68,10 @@ branch, commit, or PR. Merging into `main` stays a human decision.
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
 - Feature wiring is a separate ticket owned by Architect (see `docs/ARCHITECTURE.md`
   § Wiring a feature in). A `role:compose-ui` ticket lists what Architect must add under
-  "Para el arquitecto" and does not edit those files. Git-flow opens the wiring work as
+  "Para el arquitecto" and does not edit those files. Lía (`/lia`) opens the wiring work as
   its own PR after the UI PR is on `main`. Do not stack it.
 - A person may commit doc/process-only changes (`docs/`, `.cursor/agents/`,
-  `workspace/`, `README.md`) straight to `main`. The workbench does not: git-flow
+  `workspace/`, `README.md`) straight to `main`. The workbench does not: Lía (`/lia`)
   opens a PR for those too. Source code always goes through a PR.
 
 ## Parallel work in git worktrees
