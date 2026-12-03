@@ -17,8 +17,12 @@ por nombre (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
 | Domain & Data | [`booqi-domain-data`](../.cursor/agents/booqi-domain-data.md) | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
 | Compose UI | [`booqi-compose-ui`](../.cursor/agents/booqi-compose-ui.md) | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
 | Platform Integration | [`booqi-platform-integration`](../.cursor/agents/booqi-platform-integration.md) | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
+| Diseño | [`booqi-design`](../.cursor/agents/booqi-design.md) | Actualiza `docs/design` desde una referencia que ya existe. No escribe Compose ni inventa pantallas. |
 | Calidad de código | [`booqi-code-quality`](../.cursor/agents/booqi-code-quality.md) | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
+| Seguridad | [`booqi-security`](../.cursor/agents/booqi-security.md) | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
+| QA | [`booqi-qa`](../.cursor/agents/booqi-qa.md) | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
 | Git flow | [`booqi-git-flow`](../.cursor/agents/booqi-git-flow.md) | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
+| CI | [`booqi-ci`](../.cursor/agents/booqi-ci.md) | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
 todavía no cubre está en [`GAPS.md`](GAPS.md).
@@ -31,12 +35,14 @@ todavía no cubre está en [`GAPS.md`](GAPS.md).
    y una fila en [`backlog/INDEX.md`](backlog/INDEX.md). Estado inicial: `to-do`.
 3. Delega el primer ticket que no depende de otro. El rol dueño lo pasa a
    `in-progress` cuando empieza.
-4. Al terminar su parte, el dueño lo pasa a `in-review`. Calidad lo revisa.
-5. Si la revisión pasa, el ticket queda `ready-for-test`. El verificador del
-   ticket corre `scripts/verify.sh` y pega el `RESULT`.
-6. Con `RESULT: OK`, git-flow hace el único commit, pushea y abre el PR. Luego
-   marca `done`.
-7. Nadie mergea a `main`. Eso sí se deja a una persona.
+4. Al terminar su parte, el dueño lo pasa a `in-review` con el `RESULT:` si
+   el ticket exige build.
+5. El arquitecto lanza solo las compuertas en `sí`, en orden: calidad,
+   seguridad, QA. QA acepta y el ticket sigue en `ready-for-test`.
+6. Git-flow hace el único commit, pushea y abre el PR. No marca `done`.
+7. CI lee los checks. En verde, o si el PR no tiene checks, marca `done`.
+   Si uno falla, `blocked`, con el check y la causa.
+8. Nadie mergea a `main`. Eso sí se deja a una persona.
 
 `BACKLOG.md` en la raíz es histórico. Los tickets nuevos de la mesa no se
 escriben ahí.

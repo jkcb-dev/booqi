@@ -23,8 +23,12 @@ Entras solo con un ticket en `in-review`. Anota en la bitácora que la revisión
 empezó. Al terminar dejas el ticket en uno de estos estados y escribes una
 notificación (`workspace/PROTOCOL.md`):
 
-- `ready-for-test` — el diff cumple las reglas de abajo. El motivo de la
-  notificación es la aprobación, en una frase.
+- `ready-for-test` — el diff cumple las reglas de abajo y el ticket dice
+  **seguridad: no**. El motivo de la notificación es la aprobación, en una
+  frase, y el siguiente paso es lanzar `booqi-qa`.
+- Te quedas en `in-review` — el diff cumple y el ticket dice **seguridad:
+  sí**. `## Revisión` dice "aprobada". La notificación pide lanzar
+  `booqi-security`. No hagas tú esa revisión.
 - `in-progress` — hay cambios concretos. Cada uno dice archivo, qué está mal
   y qué regla rompe. El dueño no tiene que adivinar.
 - `blocked` — el diff y el doc de dominio se contradicen, o el ticket mezcló
@@ -82,7 +86,8 @@ Anti-patrones que devuelven el ticket a `in-progress`:
 
 ## Hecho
 
-El ticket cambió de estado, `## Revisión` tiene el veredicto y existe la
-notificación. No hace falta un build propio si el dueño ya pegó el suyo; si
-el diff dice que los tests cubren un escenario y no están, eso es un hallazgo,
-no algo que tú escribas.
+`## Revisión` tiene el veredicto y existe la notificación. El estado cambia
+solo cuando tú lo pasas a `ready-for-test` o lo devuelves. Si dejaste la
+seguridad para el otro rol, el estado sigue en `in-review`. No hace falta un
+build propio si el dueño ya pegó el suyo; si el diff dice que los tests cubren
+un escenario y no están, eso es un hallazgo, no algo que tú escribas.

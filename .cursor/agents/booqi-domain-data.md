@@ -75,8 +75,8 @@ compiles."
 ## Workflow
 
 Ticket states and the notification file are `workspace/PROTOCOL.md`. You do not
-run git. Git-flow opens the branch and, after review and a real `RESULT: OK`,
-the PR.
+run git. Git-flow opens the branch and the PR only after QA has accepted
+and the ticket's `RESULT: OK` is in place. CI sets `done`.
 
 1. Move the ticket from `to-do` to `in-progress` and write the notification
    before editing code.

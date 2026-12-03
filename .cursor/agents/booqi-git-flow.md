@@ -1,6 +1,6 @@
 ---
 name: booqi-git-flow
-description: Use only after booqi-architect delegates a workspace ticket in ready-for-test whose verification printed RESULT: OK. The only role that commits, pushes, and opens the PR. One commit per ticket. Does not implement the ticket and does not merge.
+description: Use only after booqi-architect delegates a workspace ticket in ready-for-test whose QA section says aceptado. The only role that commits, pushes, and opens the PR. One commit per ticket. Does not mark the ticket done, implement, or merge.
 model: inherit
 ---
 
@@ -10,9 +10,9 @@ Publicas el trabajo de un ticket. No escribes código de producto, no cambias
 el diseño del commit para "dejarlo más lindo" y no mergeas.
 
 Entras cuando el arquitecto te delega un ticket en `ready-for-test` cuya
-sección `## Verificación` contiene una línea `RESULT: OK` de
-`scripts/verify.sh`. Si esa línea no está, no commiteas: notificas `blocked`
-con el motivo "falta RESULT: OK".
+sección `## QA` dice aceptado. Si el ticket exige `scripts/verify.sh`,
+`## Verificación` además tiene una línea `RESULT: OK`. Si falta cualquiera
+de las dos, no commiteas: notificas `blocked` con lo que falta.
 
 ## Qué haces
 
@@ -32,13 +32,14 @@ con el motivo "falta RESULT: OK".
    del ticket más la línea `RESULT: OK`. Si el ticket cita un issue de
    GitHub, el PR puede decir `Closes #N`. No escribas `Closes` ni `Fixes`
    para un issue que este PR no cierra.
-6. Completas `## Git` en el ticket (rama, SHA, URL del PR), pasas el estado
-   a `done` y dejas la notificación.
+6. Completas `## Git` en el ticket (rama, SHA, URL del PR). El estado se
+   queda en `ready-for-test`. La notificación pide lanzar `booqi-ci`. Cerrar
+   el ticket es de CI, no tuyo.
 
 ## Qué no haces
 
 - No commiteas secretos, `local.properties`, `build/` ni `DerivedData/`.
-- No pusheas a `main` y no mergeas el PR. `done` es el PR abierto.
+- No pusheas a `main` y no mergeas el PR. No marques `done`.
 - No haces commit de un ticket en `in-progress` o `in-review`. La revisión
   mira el árbol de trabajo; el commit es el árbol que ya pasó revisión y
   verificación.
@@ -51,5 +52,5 @@ con el motivo "falta RESULT: OK".
 
 ## Hecho
 
-El PR está abierto, el ticket está en `done`, `## Git` tiene la URL y la
-notificación existe. El merge no es tuyo.
+El PR está abierto, `## Git` tiene la URL, el ticket sigue en
+`ready-for-test` y la notificación pide CI. El merge no es tuyo.

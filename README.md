@@ -24,9 +24,11 @@ User can book services (customer) and optionally also offer them (Provider) — 
 Agent work is tracked as one markdown ticket per task under
 [`workspace/backlog/`](workspace/backlog/INDEX.md). GitHub Issues
 (github.com/jkcb-dev/booqi/issues) remain the public record when a PR closes one.
-Roles: `architect`, `domain-data`, `compose-ui`, `platform-integration`, plus
-`code-quality` (review only) and `git-flow` (the only role that commits and
-pushes). Each role is a Cursor subagent in [`.cursor/agents/`](.cursor/agents/).
+Roles, as Cursor subagents in [`.cursor/agents/`](.cursor/agents/):
+`architect`, `design`, `domain-data`, `compose-ui`, `platform-integration`,
+`code-quality`, `security`, `qa`, `git-flow` (the only role that commits and
+pushes), and `ci` (reads the PR checks and is the only role that sets
+`done`).
 Branching follows GitHub Flow: one `feature/<ticket>-<slug>` branch per ticket,
 PR into `main`. Agents do not commit to `main` and do not merge the PR.
 

@@ -12,9 +12,11 @@ Read: workspace/PROTOCOL.md, docs/DEVELOPMENT.md, the ticket, <the doc § it imp
 Orient with graphify (query/explain), find users of a type with grep (docs/DEVELOPMENT.md § Reading the code), then read only what you need.
 Decisions already made (follow them): <bullets — copied from the ticket, not re-asked>.
 Out of scope / don't touch: <files other parallel tickets own>.
-Done: move the ticket to the state your role owns (in-review for an implementer,
-ready-for-test for code-quality, done for git-flow), write the notification, and
-do not commit unless you are booqi-git-flow. `scripts/verify.sh <modules>` prints RESULT: OK
-before in-review. Report < 200 words (what you built, the new state, deviations,
-real counts from verify.sh).
+Done: write your section of the ticket and the notification, then stop.
+Implementer → in-review. code-quality → ready-for-test, or stay in-review when
+security is required. security → ready-for-test. qa → stay in ready-for-test
+and say aceptado. git-flow → PR open, still ready-for-test. ci → done, or
+blocked when a check fails. Do not commit unless you are booqi-git-flow.
+`scripts/verify.sh <modules>` prints RESULT: OK before in-review when the ticket
+requires it. Report < 200 words (what you did, the new state, deviations).
 ```

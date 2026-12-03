@@ -27,11 +27,13 @@ ticket path, the worktree, and the decisions already written in the ticket.
 Do not paste this file or another role file into a generic agent.
 
 You can launch the other roles. A role you launched cannot launch a further
-one, so the implementer does not call quality or git-flow. When their
-notification arrives, you launch `booqi-code-quality`, and later
-`booqi-git-flow`, yourself. Invoke several implementers in one turn only when
-their tickets do not share files; each gets its own worktree
-(`docs/DEVELOPMENT.md`).
+one, so the implementer does not call the gates. When the notification
+arrives, you launch the next gate yourself, in order, skipping any the
+ticket marks `no`: `booqi-code-quality`, `booqi-security`, `booqi-qa`,
+`booqi-git-flow`, `booqi-ci`. A screen that `docs/design/SCREENS.md` does
+not already describe starts as a `booqi-design` ticket; Compose UI depends
+on it. Invoke several implementers in one turn only when their tickets do
+not share files; each gets its own worktree (`docs/DEVELOPMENT.md`).
 
 ## Source of truth (read before any work)
 
@@ -117,5 +119,5 @@ role that commits, pushes, and opens the PR.
    incomplete or wrong, correct the doc in the same change — don't let code and doc drift apart.
 6. Run the real build commands above.
 7. Record what changed in the ticket log, move it to `in-review`, and notify. Do not
-   commit. Code quality reviews next; git-flow publishes only after `ready-for-test`
-   and a real `RESULT: OK`.
+   commit. The gates in the ticket run next (`workspace/PROTOCOL.md`). Git-flow
+   publishes only after QA has accepted, and CI is the role that sets `done`.

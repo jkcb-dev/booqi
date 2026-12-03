@@ -10,24 +10,46 @@ El estado vive en el ticket, en la línea `Estado`. Solo estos valores:
 | Estado | Quién lo pone | Cuándo |
 |---|---|---|
 | `to-do` | Arquitecto | Al crear el ticket, o al reabrirlo después de un `blocked` que ya resolvió. |
-| `in-progress` | Rol dueño | En el momento en que empieza a trabajar. También cuando calidad devuelve el ticket con cambios. |
-| `in-review` | Rol dueño | La implementación de su parte está lista y su verificación propia ya corrió. No hace commit. |
-| `ready-for-test` | Calidad | La revisión aprobó el diff. |
-| `done` | Git flow | Hay un `RESULT: OK` en el ticket, el commit único está pusheado y el PR está abierto. |
+| `in-progress` | Rol dueño | Al empezar. También cuando calidad, seguridad o QA devuelven el ticket con cambios. |
+| `in-review` | Rol dueño | Su parte está lista y, si el ticket exige `scripts/verify.sh`, la línea `RESULT:` ya está pegada. No hay commit. |
+| `ready-for-test` | Calidad, o seguridad si el ticket la exige | Las compuertas de revisión que el ticket lista ya pasaron. |
+| `done` | CI | El PR está abierto y sus checks están en verde, o el PR no tiene checks. |
 | `blocked` | Cualquier rol | No puede seguir. La notificación dice qué pasa y por qué. Solo el arquitecto lo saca de `blocked`. |
 
-No se inventan estados intermedios. El trabajo de git (commit, push, PR) no es
-un estado: queda en la bitácora y en la notificación.
+No se inventan estados. Git, QA y una compuerta que aprueba sin ser la última
+no cambian el estado: dejan notificación con `De` y `A` iguales, y el
+siguiente paso nombra al próximo rol.
+
+## Compuertas
+
+El arquitecto las escribe en el ticket. Cada una la ejecuta un solo rol.
+
+| Compuerta | Rol | Cuándo es sí |
+|---|---|---|
+| `calidad` | `booqi-code-quality` | Hay diff de código. |
+| `seguridad` | `booqi-security` | Auth, sesión, borrado de cuenta, Supabase, RLS, secretos, o SDK de Google, Facebook o Apple. |
+| `qa` | `booqi-qa` | Hay escenario Gherkin, pantalla, o un doc de diseño que comparar con el flow. |
+| `git` | `booqi-git-flow` | Hay algo que publicar. |
+| `ci` | `booqi-ci` | Siempre después del PR. |
+
+Un ticket con **Rol:** design existe cuando la pantalla todavía no está en
+`docs/design/SCREENS.md` o el pedido trae un cambio visual. Compose UI
+depende de ese ticket. Diseño no escribe Kotlin.
+
+Orden, cuando la compuerta es sí: dueño → calidad → seguridad → QA →
+git-flow → CI. Una compuerta en `no` no se lanza.
 
 ## Transiciones válidas
 
 ```
-to-do ──────────────► in-progress ──► in-review ──► ready-for-test ──► done
-                         ▲                │
-                         └────────────────┘  (calidad pide cambios)
-cualquier estado ──────► blocked ──► to-do | in-progress   (solo el arquitecto)
-ready-for-test ────────► in-progress | blocked             (la verificación falló)
+to-do → in-progress → in-review → ready-for-test → done
+            ▲              │               │
+            └──────────────┘               └── in-progress | blocked
 ```
+
+Calidad, con seguridad pendiente, deja el ticket en `in-review`. QA acepta
+y git-flow publica sin salir de `ready-for-test`. CI lo pasa a `done`, o a
+`blocked` si un check falla.
 
 ## Un archivo por ticket
 
@@ -37,9 +59,9 @@ Plantilla: [`backlog/_TEMPLATE.md`](backlog/_TEMPLATE.md).
 - El id lo asigna el arquitecto: `T-` y tres dígitos, el siguiente libre en
   [`backlog/INDEX.md`](backlog/INDEX.md).
 - El arquitecto crea el archivo y la fila del índice.
-- Mientras el ticket no está `to-do` ni `blocked`, lo edita quien tiene el
-  estado en la mano (dueño, calidad o git-flow). El arquitecto no reescribe un
-  ticket `in-progress`.
+- Mientras el ticket no está `to-do` ni `blocked`, lo edita quien tiene la
+  compuerta en la mano (dueño, diseño, calidad, seguridad, QA, git-flow o
+  CI). El arquitecto no reescribe un ticket `in-progress`.
 - El índice lo reescribe solo el arquitecto, cuando crea un ticket o cuando lee
   las notificaciones y reconcilia la tabla. El índice no es la fuente de
   verdad: lo es el archivo del ticket.
@@ -69,11 +91,12 @@ dominio, ticket `blocked`).
 
 ## Qué no se hace en este protocolo
 
-- Ningún rol de implementación hace `git commit`, `git push` ni abre un PR.
-  Eso es solo git-flow, y solo cuando el ticket está `ready-for-test` con
-  `RESULT: OK`.
+- Ningún rol de implementación, ni diseño, ni calidad, ni seguridad, ni QA,
+  ni CI, hace `git commit`, `git push` ni abre un PR. Eso es solo git-flow,
+  y solo con el ticket en `ready-for-test`, QA aceptado en `## QA`, y la
+  línea `RESULT: OK` cuando el ticket la exige.
 - No se le pregunta a la persona por el plan, el reparto, el nombre de la rama
   ni el mensaje del commit. La carta del arquitecto dice cuándo sí se escala.
 - No se trabajan dos tickets en el mismo checkout. Un worktree por ticket
   (`docs/DEVELOPMENT.md`, trabajo en paralelo).
-- No se mergea el PR. Llega a `done` con el PR abierto.
+- No se mergea el PR. `done` es el PR abierto con la compuerta de CI cerrada.

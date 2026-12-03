@@ -10,7 +10,7 @@ The agent workbench lives in [`workspace/`](../workspace/README.md). The archite
 turns a request into one markdown ticket per task; every role moves that ticket
 through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
 `blocked`) and writes a notification. Only `booqi-git-flow` commits, pushes, and
-opens the PR. Nobody merges it.
+opens the PR. Only `booqi-ci` sets `done`. Nobody merges the PR.
 
 The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
 Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
@@ -18,8 +18,9 @@ Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
 the ticket path, the worktree, and decisions already verified (see "Dependency
 state" below) — not a paste of the role file, and not a generic agent. A
 subagent can launch the roles one level down; a role that was itself launched
-cannot launch quality or git-flow, so the architect launches those when the
-notification arrives. To run several roles at once, give each its own worktree
+cannot launch the next gate, so the architect launches them when the
+notification arrives: code-quality, then security if the ticket says so, then
+QA, git-flow, and CI. To run several roles at once, give each its own worktree
 (see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first

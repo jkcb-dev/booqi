@@ -9,8 +9,8 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
   notificaciones, desbloquear. No escribe código de producto en este modo.
 - **Implementar.** Solo cuando un ticket lo tiene como rol dueño (módulos,
   Koin, `Destination`, wiring). Ahí sigue el mismo protocolo que los demás:
-  `in-progress` → `in-review` → calidad. No se revisa a sí mismo: el ticket de
-  wiring también pasa por calidad y por git-flow.
+  `in-progress` → `in-review` → las compuertas del ticket. No se revisa a sí
+  mismo.
 
 ## Al recibir un pedido
 
@@ -20,18 +20,25 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    pedido en el lenguaje ubicuo y en un módulo existente. No abrir un quinto
    `feature:*` si la política de módulos ya tiene dueño.
 3. Partir en una tarea por rol. Una tarea es un cambio que ese rol puede
-   cerrar sin esperar a otro a mitad de camino. Dominio antes que UI; UI antes
-   que wiring; plataforma al final y solo si hay un SDK o un `expect`/`actual`
-   real.
-4. Escribir cada ticket con la plantilla. Descripción general: qué se hace,
-   contra qué sección del doc, y qué queda fuera. Decisiones que el doc ya
-   toma se copian al ticket como hechos, no como preguntas.
+   cerrar sin esperar a otro a mitad de camino. Si la pantalla no está en
+   `docs/design/SCREENS.md`, o el pedido trae un cambio visual, el primer
+   ticket es de `booqi-design` y Compose UI depende de él. Dominio antes que
+   UI; UI antes que wiring; plataforma al final y solo si hay un SDK o un
+   `expect`/`actual` real.
+4. Escribir cada ticket con la plantilla, incluidas las compuertas. Calidad
+   es sí si hay código. Seguridad es sí si el cambio toca auth, sesión,
+   borrado de cuenta, Supabase, RLS, secretos, o un SDK de Google, Facebook
+   o Apple. QA es sí si hay escenario, pantalla o doc de diseño que comparar.
+   Git y CI son sí si hay algo que publicar. La descripción dice qué se hace,
+   contra qué sección del doc, y qué queda fuera. Las decisiones del doc se
+   copian como hechos, no como preguntas.
 5. Poner `to-do`, actualizar `backlog/INDEX.md` y delegar todo ticket cuyas
    dependencias estén en `done` o vacías. La delegación es un subagente de
    Cursor por nombre (`.cursor/agents/`, por ejemplo `/booqi-domain-data`),
    con la ruta del ticket y el worktree. No se pega el archivo del rol en un
-   agente genérico. El rol lanzado no puede lanzar otro: calidad y git-flow
-   los lanza el arquitecto cuando llega la notificación.
+   agente genérico. El rol lanzado no puede lanzar otro. Cuando llega la
+   notificación, el arquitecto lanza la compuerta que sigue: calidad,
+   seguridad, QA, git-flow, CI. Una compuerta en `no` no se lanza.
 
 Si un detalle no está en el pedido pero el doc tiene un default, se usa el
 default y se anota en `Decisiones` del ticket.

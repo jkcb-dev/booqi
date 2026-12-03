@@ -7,6 +7,7 @@
 - **Bloquea:** ninguno
 - **Doc:** docs/domain/customer-flow.md § Grupo N
 - **Verificación:** `scripts/verify.sh domain data`
+- **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: sí
 
 ## Descripción
 
@@ -32,15 +33,28 @@ Las que el arquitecto ya tomó a partir del doc, para que el rol no pregunte.
 
 Calidad escribe aquí el resultado. No se borra lo anterior.
 
+## Seguridad
+
+Solo si la compuerta es sí. Si no aplica, el arquitecto deja la línea en `no`.
+
 ## Verificación
 
-Salida real de `scripts/verify.sh` (la línea `RESULT:`). Sin esa línea el
-ticket no pasa de `ready-for-test`.
+Salida real de `scripts/verify.sh` (la línea `RESULT:`), pegada por el dueño
+antes de `in-review`. En un ticket sin código, `n/a`.
+
+## QA
+
+Un renglón por escenario: pasa o falla, y con qué evidencia. "Aceptado" solo
+si todos pasan.
 
 ## Git
 
-Git-flow completa esto al publicar.
+Git-flow completa esto al publicar. El estado sigue en `ready-for-test`.
 
 - Rama:
 - Commit:
 - PR:
+
+## CI
+
+CI escribe el veredicto de los checks. `done` sale de aquí.
