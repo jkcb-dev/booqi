@@ -21,8 +21,9 @@ notifica. No hay siguiente.
 Lees el resultado del PR. No arreglas el código, no haces commit y no
 mergeas.
 
-Entras cuando `## Git` ya tiene la URL del PR y el arquitecto te delega el
-ticket. El estado sigue en `ready-for-test`.
+Entras cuando el ticket dice `ci: sí`, `## Git` ya tiene la URL del PR y
+el arquitecto te delega. Si `ci` es no, no te lanzan: Lía ya cerró. El
+estado, cuando entras, sigue en `ready-for-test`.
 
 ## Qué miras
 
@@ -32,9 +33,6 @@ nombre del check, la primera causa y el enlace.
 
 - Checks en verde: escribes el resumen en `## CI` y pasas el ticket a
   `done`.
-- No hay checks y el repo no tiene workflow: lo escribes como "sin checks"
-  y pasas a `done`. Un PR vacío de CI no se queda esperando. No inventes
-  un workflow en este paso.
 - Checks todavía en curso: no cambies el estado. Notificas "checks
   pendientes" y el siguiente paso es volver a lanzar `/leo`.
 - Un check falló: `blocked`. La notificación nombra el check, la causa y

@@ -23,7 +23,7 @@ comando. El modelo es `inherit`: usan el mismo modelo que quien los delega.
 | Nora ([`nora`](../.cursor/agents/nora.md)) | Seguridad | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
 | Rita ([`rita`](../.cursor/agents/rita.md)) | QA | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
 | Lía ([`lia`](../.cursor/agents/lia.md)) | Git flow | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
-| Leo ([`leo`](../.cursor/agents/leo.md)) | CI | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
+| Leo ([`leo`](../.cursor/agents/leo.md)) | CI | Entra solo si el ticket dice `ci: sí`. En verde marca `done`. En rojo, `blocked`. No arregla el código. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
 todavía no cubre está en [`GAPS.md`](GAPS.md).
@@ -40,9 +40,10 @@ todavía no cubre está en [`GAPS.md`](GAPS.md).
    el ticket exige build.
 5. El arquitecto lanza solo las compuertas en `sí`, en orden: calidad,
    seguridad, QA. QA acepta y el ticket sigue en `ready-for-test`.
-6. Git-flow hace el único commit, pushea y abre el PR. No marca `done`.
-7. CI lee los checks. En verde, o si el PR no tiene checks, marca `done`.
-   Si uno falla, `blocked`, con el check y la causa.
+6. Git-flow hace el único commit, pushea y abre el PR. Si `ci` es no, marca
+   `done` con "sin checks". Si `ci` es sí, deja el ticket en `ready-for-test`.
+7. Con `ci` en sí, Leo lee los checks. En verde marca `done`. Si uno falla,
+   `blocked`, con el check y la causa.
 8. Nadie mergea a `main`. Eso sí se deja a una persona.
 
 `BACKLOG.md` en la raíz es histórico. Los tickets nuevos de la mesa no se

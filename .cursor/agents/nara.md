@@ -91,7 +91,8 @@ compiles."
 
 Ticket states and the notification file are `workspace/PROTOCOL.md`. You do not
 run git. Lía (`/lia`) opens the branch and the PR only after Rita has accepted
-and the ticket's `RESULT: OK` is in place. Leo (`/leo`) sets `done`.
+and the ticket's `RESULT: OK` is in place. Leo (`/leo`) sets `done` when
+`ci` is yes. When `ci` is no, Lía does.
 
 1. Move the ticket from `to-do` to `in-progress` and write the notification
    before editing code.

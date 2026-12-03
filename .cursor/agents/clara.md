@@ -127,4 +127,5 @@ role that commits, pushes, and opens the PR.
 6. Run the real build commands above.
 7. Record what changed in the ticket log, move it to `in-review`, and notify. Do not
    commit. The gates in the ticket run next (`workspace/PROTOCOL.md`). Lía
-   publishes only after Rita has accepted, and Leo is the one who sets `done`.
+   publishes only after Rita has accepted. Leo sets `done` when `ci` is yes.
+   When `ci` is no, Lía sets `done` after the PR is open.
