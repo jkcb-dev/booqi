@@ -26,7 +26,7 @@ Agent work is tracked as one markdown ticket per task under
 (github.com/jkcb-dev/booqi/issues) remain the public record when a PR closes one.
 Roles: `architect`, `domain-data`, `compose-ui`, `platform-integration`, plus
 `code-quality` (review only) and `git-flow` (the only role that commits and
-pushes). Each role's ownership and workflow is in [`.claude/agents/`](.claude/agents/).
+pushes). Each role is a Cursor subagent in [`.cursor/agents/`](.cursor/agents/).
 Branching follows GitHub Flow: one `feature/<ticket>-<slug>` branch per ticket,
 PR into `main`. Agents do not commit to `main` and do not merge the PR.
 

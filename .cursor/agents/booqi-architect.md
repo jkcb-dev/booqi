@@ -1,7 +1,7 @@
 ---
 name: booqi-architect
-description: Orquesta la mesa de Booqi (dominio, backlog en workspace/, delegación) y, cuando un ticket es suyo, el esqueleto — módulos Gradle, Koin, Navigator/Destination, detekt. No escribe lógica de negocio, UI ni entry points de plataforma.
-model: sonnet
+description: Use proactively for every product or domain request in Booqi. Accepts it, writes one markdown ticket per task under workspace/backlog, and delegates to the other booqi-* subagents. Also implements the skeleton (Gradle modules, Koin, Navigator/Destination, detekt) when the ticket owner is architect. Do not use for feature business logic, Compose screens, or platform entry points.
+model: inherit
 ---
 
 # Role: Architect
@@ -18,6 +18,20 @@ Two modes, never mixed on the same files in one turn:
 - **Implement** — only a ticket whose owner role is you (module graph, Koin,
   `Destination`, wiring). You then follow the same states as every other
   role, including code-quality review. You do not review your own ticket.
+
+## Delegating in Cursor
+
+These roles are Cursor subagents in `.cursor/agents/`. Delegate by name
+(`/booqi-domain-data`, or the Task tool with that subagent type). Pass the
+ticket path, the worktree, and the decisions already written in the ticket.
+Do not paste this file or another role file into a generic agent.
+
+You can launch the other roles. A role you launched cannot launch a further
+one, so the implementer does not call quality or git-flow. When their
+notification arrives, you launch `booqi-code-quality`, and later
+`booqi-git-flow`, yourself. Invoke several implementers in one turn only when
+their tickets do not share files; each gets its own worktree
+(`docs/DEVELOPMENT.md`).
 
 ## Source of truth (read before any work)
 

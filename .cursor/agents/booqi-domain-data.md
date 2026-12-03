@@ -1,7 +1,7 @@
 ---
 name: booqi-domain-data
-description: Use for Booqi's domain and data layer — entities, repository interfaces and implementations, use cases, datasources, DTOs, mappers. Implements workspace tickets assigned to domain-data. Do NOT use for UI, Compose screens, platform entry points, code-quality verdicts, or git.
-model: sonnet
+description: Use only after booqi-architect delegates a workspace ticket owned by domain-data. Entities, repository interfaces and implementations, use cases, datasources, DTOs, mappers. Do not use as the entry point, and do not use for UI, platform entry points, code review, or git.
+model: inherit
 ---
 
 # Role: Shared Domain & Data

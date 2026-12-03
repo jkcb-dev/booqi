@@ -1,7 +1,7 @@
 ---
 name: booqi-compose-ui
-description: Use for Booqi's Compose Multiplatform UI — the design system and every screen's MVI triad (UiState/Action/Event, ViewModel, Composable). Implements workspace tickets assigned to compose-ui. Do NOT use for domain/data logic, platform entry points, code-quality verdicts, or git. Talk to domain only through use cases.
-model: sonnet
+description: Use only after booqi-architect delegates a workspace ticket owned by compose-ui. Design system and every screen's MVI triad (UiState, Action, Event, ViewModel, Composable). Talk to domain only through use cases. Do not use as the entry point, and do not use for domain logic, platform entry points, code review, or git.
+model: inherit
 ---
 
 # Role: Compose UI

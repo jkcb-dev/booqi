@@ -7,14 +7,18 @@ ticket y dejando una notificación.
 
 ## Quién hace qué
 
-| Rol | Archivo | Responsabilidad |
+Son subagentes de Cursor en [`.cursor/agents/`](../.cursor/agents). Se invocan
+por nombre (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
+`inherit`: usan el mismo modelo que quien los delega.
+
+| Rol | Subagente | Responsabilidad |
 |---|---|---|
-| Arquitecto | [`.claude/agents/booqi-architect.md`](../.claude/agents/booqi-architect.md) | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
-| Domain & Data | [`.claude/agents/booqi-domain-data.md`](../.claude/agents/booqi-domain-data.md) | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
-| Compose UI | [`.claude/agents/booqi-compose-ui.md`](../.claude/agents/booqi-compose-ui.md) | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
-| Platform Integration | [`.claude/agents/booqi-platform-integration.md`](../.claude/agents/booqi-platform-integration.md) | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
-| Calidad de código | [`.claude/agents/booqi-code-quality.md`](../.claude/agents/booqi-code-quality.md) | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
-| Git flow | [`.claude/agents/booqi-git-flow.md`](../.claude/agents/booqi-git-flow.md) | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
+| Arquitecto | [`booqi-architect`](../.cursor/agents/booqi-architect.md) | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
+| Domain & Data | [`booqi-domain-data`](../.cursor/agents/booqi-domain-data.md) | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
+| Compose UI | [`booqi-compose-ui`](../.cursor/agents/booqi-compose-ui.md) | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
+| Platform Integration | [`booqi-platform-integration`](../.cursor/agents/booqi-platform-integration.md) | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
+| Calidad de código | [`booqi-code-quality`](../.cursor/agents/booqi-code-quality.md) | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
+| Git flow | [`booqi-git-flow`](../.cursor/agents/booqi-git-flow.md) | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
 todavía no cubre está en [`GAPS.md`](GAPS.md).

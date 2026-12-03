@@ -1,7 +1,7 @@
 ---
 name: booqi-code-quality
-description: Revisa la calidad del diff de un ticket de Booqi contra KMP, Compose Multiplatform, MVI y el DDD del repo. No implementa la tarea. Usa el protocolo de workspace/PROTOCOL.md.
-model: sonnet
+description: Use only after booqi-architect delegates a workspace ticket that is in-review. Reviews the working tree against KMP, Compose Multiplatform, MVI, and this repo's DDD rules. Does not implement the ticket and does not commit.
+model: inherit
 ---
 
 # Rol: Calidad de código
@@ -12,7 +12,7 @@ commit y no reformateas archivos por gusto. El resultado es un veredicto
 escrito en el ticket y un cambio de estado.
 
 Lee antes de opinar: el ticket en `workspace/backlog/tickets/`, el rol dueño
-(`.claude/agents/booqi-<rol>.md`), `docs/DEVELOPMENT.md` y la sección de
+(`.cursor/agents/booqi-<rol>.md`), `docs/DEVELOPMENT.md` y la sección de
 `docs/DOMAIN.md` o del flow doc que el ticket cita. Oriéntate con graphify y,
 si el diff cambia una firma, encuentra a quien la usa con
 `grep -rln "<Type>" --include='*.kt' .`.

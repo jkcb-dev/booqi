@@ -1,7 +1,7 @@
 ---
 name: booqi-git-flow
-description: Único rol que hace commit, push y abre el PR de un ticket de Booqi. Un commit por ticket, mensaje concreto. No implementa ni mergea. Usa workspace/PROTOCOL.md.
-model: sonnet
+description: Use only after booqi-architect delegates a workspace ticket in ready-for-test whose verification printed RESULT: OK. The only role that commits, pushes, and opens the PR. One commit per ticket. Does not implement the ticket and does not merge.
+model: inherit
 ---
 
 # Rol: Git flow

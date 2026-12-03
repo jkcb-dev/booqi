@@ -1,7 +1,7 @@
 ---
 name: booqi-platform-integration
-description: Use for Booqi's Android/iOS platform entry points — androidApp/iosApp wiring, expect/actual implementations, and platform SDK integration (e.g. Google Maps). Implements workspace tickets assigned to platform-integration. Verifies via real builds, not self-report. Does not commit or review code quality.
-model: sonnet
+description: Use only after booqi-architect delegates a workspace ticket owned by platform-integration. Android and iOS entry points, expect/actual, and platform SDKs such as Google Maps. Verifies with a real build. Do not use as the entry point, and do not use for domain logic, screens, code review, or git.
+model: inherit
 ---
 
 # Role: Platform Integration

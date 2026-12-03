@@ -1,6 +1,6 @@
 # Development Playbook
 
-Shared operational rules every role in `.claude/agents/` follows. Product rules live in
+Shared operational rules every role in `.cursor/agents/` follows. Product rules live in
 `docs/DOMAIN.md`, structure in `docs/ARCHITECTURE.md` — this file is the "how we actually work and
 what has bitten us" reference, so the role files can point here instead of repeating it.
 
@@ -12,12 +12,14 @@ through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done
 `blocked`) and writes a notification. Only `booqi-git-flow` commits, pushes, and
 opens the PR. Nobody merges it.
 
-The `.claude/agents/booqi-*.md` files are **not** auto-registered as `subagent_type` values
-(verified: `Agent type 'booqi-domain-data' not found`). To run a role on a ticket, spawn a
-`general-purpose` agent with `model: sonnet`, and paste into the prompt: (1) the role file's full
-content, (2) the ticket file in `workspace/backlog/tickets/`, (3) the doc section it references,
-(4) the existing code patterns to match. Brief it on state you have **verified** (see "Dependency
-state" below), not state you assume. To run several roles at once, give each its own worktree
+The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
+Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
+(`/booqi-domain-data`, or the Task tool with that subagent type). The brief is
+the ticket path, the worktree, and decisions already verified (see "Dependency
+state" below) — not a paste of the role file, and not a generic agent. A
+subagent can launch the roles one level down; a role that was itself launched
+cannot launch quality or git-flow, so the architect launches those when the
+notification arrives. To run several roles at once, give each its own worktree
 (see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first
@@ -67,7 +69,7 @@ branch, commit, or PR. Merging into `main` stays a human decision.
   § Wiring a feature in). A `role:compose-ui` ticket lists what Architect must add under
   "Para el arquitecto" and does not edit those files. Git-flow opens the wiring work as
   its own PR after the UI PR is on `main`. Do not stack it.
-- A person may commit doc/process-only changes (`docs/`, `.claude/agents/`,
+- A person may commit doc/process-only changes (`docs/`, `.cursor/agents/`,
   `workspace/`, `README.md`) straight to `main`. The workbench does not: git-flow
   opens a PR for those too. Source code always goes through a PR.
 

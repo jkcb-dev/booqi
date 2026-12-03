@@ -27,7 +27,11 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    contra qué sección del doc, y qué queda fuera. Decisiones que el doc ya
    toma se copian al ticket como hechos, no como preguntas.
 5. Poner `to-do`, actualizar `backlog/INDEX.md` y delegar todo ticket cuyas
-   dependencias estén en `done` o vacías.
+   dependencias estén en `done` o vacías. La delegación es un subagente de
+   Cursor por nombre (`.cursor/agents/`, por ejemplo `/booqi-domain-data`),
+   con la ruta del ticket y el worktree. No se pega el archivo del rol en un
+   agente genérico. El rol lanzado no puede lanzar otro: calidad y git-flow
+   los lanza el arquitecto cuando llega la notificación.
 
 Si un detalle no está en el pedido pero el doc tiene un default, se usa el
 default y se anota en `Decisiones` del ticket.

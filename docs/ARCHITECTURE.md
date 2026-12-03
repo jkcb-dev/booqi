@@ -1,8 +1,8 @@
 # Booqi Architecture Reference
 
 Canonical home for structural decisions that don't belong in `docs/DOMAIN.md` (that's the product
-model) — this is the codebase's shape. Referenced by `.claude/agents/booqi-architect.md` and
-`.claude/agents/booqi-compose-ui.md` rather than duplicated there, so it only needs updating once.
+model) — this is the codebase's shape. Referenced by `.cursor/agents/booqi-architect.md` and
+`.cursor/agents/booqi-compose-ui.md` rather than duplicated there, so it only needs updating once.
 
 ## Module graph
 
