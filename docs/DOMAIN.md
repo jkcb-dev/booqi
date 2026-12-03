@@ -103,7 +103,7 @@ Bookings grouped by status in a fixed, documented order) and `Booking.customerNa
 `SolicitarReserva`, which resolves the user itself through `RequerirCuentaVerificada` (no
 `customerId` parameter, #67), rejects slots that are not after "now" (injected clock, device timezone —
 no per-Provider timezone yet; `ObtenerTimeSlotsDisponibles` drops them too) and copies
-`serviceTitleSnapshot`/`providerNameSnapshot` (#67). **Not built:** any notification and the Customer's UI.
+`serviceTitleSnapshot`/`providerNameSnapshot` (#67). **Not built:** any notification. The Customer UI for reserving, history, detail, rating and the address picker is in `feature:booking`.
 
 ## Aggregate boundaries — the rule that matters
 

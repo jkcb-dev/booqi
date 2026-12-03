@@ -44,9 +44,8 @@ core:common, core:network, core:database,
 core:designsystem, core:navigation                   ← Architect
 ```
 
-`feature:booking` and `feature:provider` are planned modules (not yet created — see
-`docs/ARCHITECTURE.md`'s feature-module policy) that land once their first ticket needs them.
-`androidApp`/`iosApp`/`shared` are the platform entry points (Platform Integration).
+`feature:booking` y `feature:provider` ya existen. `androidApp`/`iosApp`/`shared` son
+los entry points de plataforma (Noa).
 
 ## Setup for a fresh clone
 

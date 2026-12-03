@@ -1,0 +1,45 @@
+# T-015 — Datasources reales en Supabase
+
+- **Estado:** to-do
+- **Rol:** Nara
+- **Contexto:** cross-cutting
+- **Depende de:** ninguno
+- **Bloquea:** ninguno
+- **Doc:** docs/DATABASE.md; docs/DOMAIN.md
+- **Verificación:** `scripts/verify.sh data domain`
+- **Compuertas:** calidad: sí · seguridad: sí · qa: sí · git: sí · ci: sí
+- **Origen:** BACKLOG.md
+
+## Descripción
+
+La decisión de backend ya está tomada: Supabase. Este ticket reemplaza los datasources en memoria por el remoto real, en los repositorios que hoy fingen la red. Incluye el contrato de RLS que `docs/DATABASE.md` deja pendiente: un proveedor solo ve sus reservas y un cliente solo las suyas.
+
+## Fuera de alcance
+
+El esquema SQLDelight (T-014) y la caché del historial (T-011). Tampoco los SDK nativos de Google, Facebook y Apple: el legado no los pide y no se anticipan.
+
+## Decisiones
+
+Seguridad es sí porque hay auth, RLS y secretos. El nombre del secreto se pide si falta. El valor no se escribe en el ticket. Los falsos se quedan hasta que este ticket los sustituya, y se marcan como temporales.
+
+## Bitácora
+
+| Cuándo | De | A | Rol | Motivo |
+|---|---|---|---|---|
+| 2026-12-03 | — | to-do | Clara | Ticket abierto al ordenar el legado. `FakeBookingRemoteDataSource` y los otros falsos siguen cableados. |
+
+## Revisión
+
+## Seguridad
+
+## Verificación
+
+## QA
+
+## Git
+
+- Rama:
+- Commit:
+- PR:
+
+## CI
