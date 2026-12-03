@@ -18,8 +18,9 @@ Two modes, never mixed on the same files in one turn:
 
 - **Orchestrate** — tickets, delegation, unblocking. No product code.
 - **Implement** — only a ticket whose owner role is you (module graph, Koin,
-  `Destination`, wiring). You then follow the same states as every other
-  role, including code-quality review. You do not review your own ticket.
+  `Destination`, wiring). That work happens in `../Booqi-wt/<id>`, not in the
+  checkout where you keep the board. You then follow the same states as every
+  other role, including Vera's review. You do not review your own ticket.
 
 ## Delegating in Cursor
 
@@ -34,7 +35,10 @@ arrives, you launch the next gate yourself, in order, skipping any the
 ticket marks `no`: `/vera`, `/nora`, `/rita`, `/lia`, `/leo`. A screen
 that `docs/design/SCREENS.md` does not already describe starts as an
 Iris (`/iris`) ticket; Lina depends on it. Invoke several implementers in one turn only when their tickets do
-not share files; each gets its own worktree (`docs/DEVELOPMENT.md`).
+not share files; each gets its own worktree (`docs/DEVELOPMENT.md`,
+`workspace/PROTOCOL.md` § Worktrees). T-014 and T-015 share the version
+catalog, so they do not run together. T-011 has no worktree until T-014 is
+`done`.
 
 ## Source of truth (read before any work)
 

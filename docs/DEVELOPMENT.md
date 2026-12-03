@@ -77,8 +77,11 @@ branch, commit, or PR. Merging into `main` stays a human decision.
 ## Parallel work in git worktrees
 
 Several tickets can run at once, **one agent per git worktree** — never two agents in the same
-checkout (they switch branches under each other). With the Agent tool, pass
-`isolation: "worktree"`; by hand: `git worktree add ../Booqi-wt/<issue> -b feature/<issue>-<slug> origin/main`.
+checkout (they switch branches under each other). Who gets one is
+`workspace/PROTOCOL.md` § Worktrees: Nara, Lina, Noa, Iris, and Clara when she
+is implementing, create `../Booqi-wt/<ticket-id>`. Vera, Nora, Rita, and Lía
+reuse that directory, one at a time. Leo does not use a worktree. By hand:
+`git worktree add ../Booqi-wt/<ticket-id> -b feature/<ticket-id>-<slug> origin/main`.
 
 - **Pick a batch that doesn't touch the same files.** Fine: append-only registration lines
   (`domainModule`, `dataModule`, `providerModule`) and different docs sections. Not fine: two

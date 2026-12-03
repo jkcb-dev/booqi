@@ -3,10 +3,11 @@
 - **Estado:** to-do
 - **Rol:** Nara
 - **Contexto:** cross-cutting
-- **Depende de:** ninguno
+- **Depende de:** T-014
 - **Bloquea:** ninguno
 - **Doc:** docs/DATABASE.md; docs/DOMAIN.md
 - **Verificación:** `scripts/verify.sh data domain`
+- **Worktree:** `../Booqi-wt/T-015`, rama `feature/T-015-backend-supabase`, desde `origin/main`. No compartir el turno con T-014: los dos pueden tocar el catálogo de versiones.
 - **Compuertas:** calidad: sí · seguridad: sí · qa: sí · git: sí · ci: sí
 - **Origen:** BACKLOG.md
 

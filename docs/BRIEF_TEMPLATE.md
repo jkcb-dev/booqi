@@ -5,9 +5,11 @@ it when Clara invokes that subagent by name (`/nara`, `/lina`, …). The brief i
 
 ```
 Ticket: workspace/backlog/tickets/T-NNN-<slug>.md
-Worktree: work ONLY in /Users/joco03/projekt-ia-p/Booqi-wt/T-NNN (branch feature/T-NNN-<slug>,
-from origin/main, local.properties copied); start every command with `cd <that path> &&`.
-Don't touch other worktrees. Don't launch another subagent; return to Clara (`/clara`).
+Worktree: `../Booqi-wt/T-NNN`, branch `feature/T-NNN-<slug>`, from origin/main.
+The owner creates it. Vera, Nora, Rita, and Lía use that same path, one at a time.
+Leo has none. Start every command with `cd <that path> &&`. Copy `local.properties`
+from the main clone. Don't touch other worktrees. Don't launch another subagent;
+return to Clara (`/clara`).
 Read: workspace/PROTOCOL.md, docs/DEVELOPMENT.md, the ticket, <the doc § it implements>.
 Orient with graphify (query/explain), find users of a type with grep (docs/DEVELOPMENT.md § Reading the code), then read only what you need.
 Decisions already made (follow them): <bullets — copied from the ticket, not re-asked>.

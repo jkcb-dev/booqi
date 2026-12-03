@@ -100,3 +100,24 @@ dominio, ticket `blocked`).
 - No se trabajan dos tickets en el mismo checkout. Un worktree por ticket
   (`docs/DEVELOPMENT.md`, trabajo en paralelo).
 - No se mergea el PR. `done` es el PR abierto con la compuerta de CI cerrada.
+
+## Worktrees
+
+El checkout donde Clara escribe el tablero no se usa para código de producto.
+Dos agentes en el mismo directorio se pisan la rama.
+
+| Quién | Qué hace |
+|---|---|
+| Nara, Lina, Noa, Iris, y Clara cuando el ticket es suyo y toca código | Crea el worktree del ticket y trabaja solo ahí. |
+| Vera, Nora, Rita, Lía | Entran a ese mismo worktree, de una en una. No crean otro: la revisión y el commit son el árbol que dejó el dueño. |
+| Leo | Ninguno. Lee los checks del PR. |
+| Clara, mientras orquesta | Se queda en el checkout principal y solo toca `workspace/`. |
+
+Ruta, al lado del clone: `../Booqi-wt/<id>`. Rama: `feature/<id>-<slug>`, desde
+`origin/main`. El brief de Clara nombra esa ruta. Ahí se copia
+`local.properties` del clone principal.
+
+T-014 y T-015 no van a la vez. Los dos pueden necesitar
+`gradle/libs.versions.toml`, y ese archivo es de Clara, así que T-015
+depende de T-014 y no abre worktree hasta que ese ticket esté en `done`.
+T-011 tampoco abre el suyo antes.

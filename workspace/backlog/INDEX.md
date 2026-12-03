@@ -20,10 +20,11 @@ que el código tiene hoy.
 | T-012 | Lista de Mis reservas | done | Lina | ninguno |
 | T-013 | Tokens reales del design system | done | Lina | ninguno |
 | T-014 | Primer esquema SQLDelight | to-do | Nara | ninguno |
-| T-015 | Datasources reales en Supabase | to-do | Nara | ninguno |
+| T-015 | Datasources reales en Supabase | to-do | Nara | T-014 |
 | T-016 | Documentar el hook de graphify | done | Clara | ninguno |
 
 Siguiente id: `T-017`.
 
-Abiertos, en el orden en que se pueden tomar: T-014 y T-015 no se bloquean
-entre sí. T-011 espera a T-014.
+Abiertos, en este orden: T-014 primero, en `../Booqi-wt/T-014`.
+T-015 espera a que T-014 esté en `done`, y recién ahí abre
+`../Booqi-wt/T-015`. T-011 abre `../Booqi-wt/T-011` en ese mismo momento.

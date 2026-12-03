@@ -4,9 +4,10 @@
 - **Rol:** Nara
 - **Contexto:** cross-cutting
 - **Depende de:** ninguno
-- **Bloquea:** T-011
+- **Bloquea:** T-011, T-015
 - **Doc:** docs/DATABASE.md; docs/ARCHITECTURE.md
 - **Verificación:** `scripts/verify.sh core/database data domain`
+- **Worktree:** `../Booqi-wt/T-014`, rama `feature/T-014-esquema-local`, desde `origin/main`. No compartir el turno con T-015.
 - **Compuertas:** calidad: sí · seguridad: no · qa: sí · git: sí · ci: sí
 - **Origen:** BACKLOG.md
 
