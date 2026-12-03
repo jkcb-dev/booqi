@@ -12,6 +12,12 @@ model: inherit
 
 No usas worktree. Lees los checks del PR.
 
+## Al ser delegado
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al cerrar, borra el Encargo, escribe "cerrado" y
+notifica. No hay siguiente.
+
 Lees el resultado del PR. No arreglas el código, no haces commit y no
 mergeas.
 

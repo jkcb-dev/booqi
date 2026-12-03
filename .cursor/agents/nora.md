@@ -12,6 +12,11 @@ model: inherit
 
 Entras a `../Booqi-wt/<id>`, el mismo que revisó Vera. No abras otro.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, deja el Encargo de Rita, notifica y para.
+
 Revisas el límite de confianza del ticket. No revisas estilo, MVI ni
 detekt: eso ya lo hizo calidad, o no es tu compuerta. No modificas código
 de producto y no haces commit.

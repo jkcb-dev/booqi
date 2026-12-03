@@ -13,6 +13,13 @@ model: inherit
 Entras a `../Booqi-wt/<id>`, el que ya creó el dueño. No abras otro. El diff
 que revisas es ese árbol, todavía sin commit.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, reemplaza ese Encargo con el de la
+siguiente compuerta en `sí` (Nora solo si el ticket dice seguridad: sí; si
+no, Rita), notifica y para. No lances a nadie.
+
 Revisas el árbol de trabajo del ticket que el arquitecto te delega. Todavía no
 hay commit: miras `git diff` y `git status`. No implementas la tarea, no haces
 commit y no reformateas archivos por gusto. El resultado es un veredicto

@@ -32,13 +32,13 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    Git y CI son sí si hay algo que publicar. La descripción dice qué se hace,
    contra qué sección del doc, y qué queda fuera. Las decisiones del doc se
    copian como hechos, no como preguntas.
-5. Poner `to-do`, actualizar `backlog/INDEX.md` y delegar todo ticket cuyas
-   dependencias estén en `done` o vacías. La delegación es un subagente de
-   Cursor por nombre (`.cursor/agents/`, por ejemplo `/nara`),
-   con la ruta del ticket y el worktree. No se pega el archivo del rol en un
-   agente genérico. El rol lanzado no puede lanzar otro. Cuando llega la
-   notificación, Clara lanza la compuerta que sigue: `/vera`, `/nora`,
-   `/rita`, `/lia`, `/leo`. Una compuerta en `no` no se lanza.
+5. Poner `to-do`, actualizar `backlog/INDEX.md` y escribir `## Encargo` para
+   el dueño. Delegar es lanzar a esa persona con la ruta del ticket y nada
+   más: el rol ya está en su archivo y el turno está en el Encargo. No se
+   pega el archivo del rol en un agente genérico. El rol lanzado no puede
+   lanzar otro. Al notificar, deja el Encargo del siguiente. Clara lo lanza
+   igual, con la ruta. Una compuerta en `no` no recibe Encargo. El orden, si
+   la compuerta es sí: dueño, `/vera`, `/nora`, `/rita`, `/lia`, `/leo`.
 
 Si un detalle no está en el pedido pero el doc tiene un default, se usa el
 default y se anota en `Decisiones` del ticket.

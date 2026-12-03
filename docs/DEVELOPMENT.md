@@ -14,13 +14,10 @@ opens the PR. Only Leo (`/leo`) sets `done`. Nobody merges the PR.
 
 The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
 Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
-(`/nara`, or the Task tool with that subagent type). The brief is
-the ticket path, the worktree, and decisions already verified (see "Dependency
-state" below) — not a paste of the role file, and not a generic agent. A
+(`/nara`, or the Task tool with that subagent type). The brief is the ticket
+path: the turn is that file's `## Encargo`, not a paste of the role. A
 subagent can launch the roles one level down; a role that was itself launched
-cannot launch the next gate, so the architect launches them when the
-notification arrives: `/vera`, then `/nora` if the ticket says so, then
-`/rita`, `/lia`, and `/leo`. To run several roles at once, give each its own worktree
+cannot launch the next gate, so Clara launches whoever `## Encargo` names. To run several roles at once, give each its own worktree
 (see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first

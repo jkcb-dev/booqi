@@ -23,6 +23,17 @@ Lo que pertenece a otro ticket (la pantalla, el wiring, el SDK).
 
 Las que el arquitecto ya tomó a partir del doc, para que el rol no pregunte.
 
+## Encargo
+
+El turno vigente. Quien termina lo reemplaza con el de la siguiente
+compuerta en `sí`.
+
+- **Para:** Nara (`/nara`)
+- **Worktree:** ../Booqi-wt/T-000
+- **Haz:**
+- **No hagas:**
+- **Listo cuando:**
+
 ## Bitácora
 
 | Cuándo | De | A | Rol | Motivo |

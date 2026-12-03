@@ -121,3 +121,26 @@ T-014 y T-015 no van a la vez. Los dos pueden necesitar
 `gradle/libs.versions.toml`, y ese archivo es de Clara, así que T-015
 depende de T-014 y no abre worktree hasta que ese ticket esté en `done`.
 T-011 tampoco abre el suyo antes.
+
+## Encargo
+
+El archivo del rol dice cómo trabaja esa persona. `## Encargo` del ticket dice
+qué hace en este turno. Clara lo escribe antes de lanzar al dueño. Quien
+termina lo reemplaza con el de la siguiente compuerta en `sí`, y avisa.
+Clara lanza con una sola frase: la ruta del ticket. No repite el rol ni el
+plan.
+
+```markdown
+## Encargo
+
+- Para: Nara (`/nara`)
+- Worktree: ../Booqi-wt/T-014
+- Haz: el primer esquema SQLDelight que T-011 va a leer.
+- No hagas: Supabase, UI, commit.
+- Listo cuando: el estado es in-review, ## Verificación tiene RESULT: OK,
+  y este Encargo ya nombra a Vera.
+```
+
+Si `## Encargo` no te nombra, no empiezas: notificas `blocked` con el motivo
+"encargo ausente". Una compuerta en `no` no recibe Encargo. Leo, al cerrar,
+borra el Encargo y deja escrito "cerrado".

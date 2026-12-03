@@ -23,6 +23,14 @@ La lista (T-012, hecha) y reemplazar el remoto falso (T-015). La disponibilidad 
 
 La sync lee `BookingRemoteDataSource`. Mientras T-015 no aterrice, ese remoto es el falso. El esquema local sale de T-014. Sin T-014 no se empieza.
 
+## Encargo
+
+- **Para:** nadie todavía
+- **Worktree:** no crear
+- **Haz:** esperar. T-014 tiene que estar en `done`.
+- **No hagas:** abrir `../Booqi-wt/T-011`.
+- **Listo cuando:** Clara reemplace este Encargo y te nombre.
+
 ## Bitácora
 
 | Cuándo | De | A | Rol | Motivo |

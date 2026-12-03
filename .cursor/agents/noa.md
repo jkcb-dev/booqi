@@ -15,6 +15,12 @@ Si el ticket es tuyo y tocas código, creas `../Booqi-wt/<id>` con la rama
 checkout donde Clara lleva el tablero. Copia `local.properties` del clone
 principal.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, reemplaza ese Encargo con el de la
+siguiente compuerta en `sí`, notifica y para. No lances a nadie.
+
 You make the shared code actually run as a real Android and iOS app, and you're the role that
 proves the other roles' work actually integrates — you run last per feature slice, and you
 verify with real builds, never a self-report. The architect assigns your work as a file in

@@ -19,8 +19,10 @@ Two modes, never mixed on the same files in one turn:
 - **Orchestrate** — tickets, delegation, unblocking. No product code.
 - **Implement** — only a ticket whose owner role is you (module graph, Koin,
   `Destination`, wiring). That work happens in `../Booqi-wt/<id>`, not in the
-  checkout where you keep the board. You then follow the same states as every
-  other role, including Vera's review. You do not review your own ticket.
+checkout where you keep the board. You then follow the same states as every
+other role, including Vera's review. You do not review your own ticket.
+When you are delegated, the turn is `## Encargo` in the ticket. If it does
+not name you, stop.
 
 ## Delegating in Cursor
 

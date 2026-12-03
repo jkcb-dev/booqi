@@ -23,6 +23,14 @@ El esquema SQLDelight (T-014) y la caché del historial (T-011). Tampoco los SDK
 
 Seguridad es sí porque hay auth, RLS y secretos. El nombre del secreto se pide si falta. El valor no se escribe en el ticket. Los falsos se quedan hasta que este ticket los sustituya, y se marcan como temporales.
 
+## Encargo
+
+- **Para:** nadie todavía
+- **Worktree:** no crear
+- **Haz:** esperar. T-014 tiene que estar en `done`.
+- **No hagas:** abrir `../Booqi-wt/T-015` ni tocar datasources.
+- **Listo cuando:** Clara reemplace este Encargo y te nombre.
+
 ## Bitácora
 
 | Cuándo | De | A | Rol | Motivo |

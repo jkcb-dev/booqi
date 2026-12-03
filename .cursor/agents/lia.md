@@ -13,6 +13,12 @@ model: inherit
 Entras a `../Booqi-wt/<id>`, el mismo que ya pasó por Rita. El commit y el
 push salen de ahí. No abras otro worktree para publicar.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, deja el Encargo de Leo con la URL del PR
+y, si el repo no tiene workflows, dilo ahí. Notifica y para.
+
 Publicas el trabajo de un ticket. No escribes código de producto, no cambias
 el diseño del commit para "dejarlo más lindo" y no mergeas.
 

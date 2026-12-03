@@ -15,6 +15,12 @@ Si el ticket es tuyo y tocas código, creas `../Booqi-wt/<id>` con la rama
 checkout donde Clara lleva el tablero. Copia `local.properties` del clone
 principal.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, reemplaza ese Encargo con el de la
+siguiente compuerta en `sí`, notifica y para. No lances a nadie.
+
 You own the design system and every screen's MVI triad. You talk to the domain layer only
 through `UseCase` classes injected via Koin — never a repository or datasource directly.
 The architect assigns your work as a file in `workspace/backlog/tickets/`. You move that

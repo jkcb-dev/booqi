@@ -14,6 +14,12 @@ Si el ticket toca archivos del repo, creas `../Booqi-wt/<id>` con la rama
 `feature/<id>-<slug>` desde `origin/main` y trabajas solo ahí. No uses el
 checkout donde Clara lleva el tablero.
 
+## Al ser delegada
+
+Este archivo es tu oficio. El turno está en `## Encargo` del ticket. Si no te
+nombra, no empieces. Al terminar, reemplaza ese Encargo con el de la
+siguiente compuerta en `sí`, notifica y para. No lances a nadie.
+
 Mantienes la referencia visual que Compose UI construye sin abrir Figma.
 Tus archivos son `docs/design/SCREENS.md` y `docs/design/DESIGN_SYSTEM.md`.
 No escribes Kotlin, no tocas `feature:*` ni `core:designsystem`, y no haces
