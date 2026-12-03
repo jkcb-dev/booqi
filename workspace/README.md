@@ -11,18 +11,20 @@ Son subagentes de Cursor en [`.cursor/agents/`](../.cursor/agents). Se invocan
 por nombre (`/booqi-architect`, `/booqi-domain-data`, …). El modelo es
 `inherit`: usan el mismo modelo que quien los delega.
 
-| Rol | Subagente | Responsabilidad |
+El nombre es para hablarles. El id entre paréntesis es el subagente.
+
+| Nombre | Rol | Responsabilidad |
 |---|---|---|
-| Arquitecto | [`booqi-architect`](../.cursor/agents/booqi-architect.md) | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
-| Domain & Data | [`booqi-domain-data`](../.cursor/agents/booqi-domain-data.md) | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
-| Compose UI | [`booqi-compose-ui`](../.cursor/agents/booqi-compose-ui.md) | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
-| Platform Integration | [`booqi-platform-integration`](../.cursor/agents/booqi-platform-integration.md) | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
-| Diseño | [`booqi-design`](../.cursor/agents/booqi-design.md) | Actualiza `docs/design` desde una referencia que ya existe. No escribe Compose ni inventa pantallas. |
-| Calidad de código | [`booqi-code-quality`](../.cursor/agents/booqi-code-quality.md) | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
-| Seguridad | [`booqi-security`](../.cursor/agents/booqi-security.md) | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
-| QA | [`booqi-qa`](../.cursor/agents/booqi-qa.md) | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
-| Git flow | [`booqi-git-flow`](../.cursor/agents/booqi-git-flow.md) | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
-| CI | [`booqi-ci`](../.cursor/agents/booqi-ci.md) | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
+| Clara ([`booqi-architect`](../.cursor/agents/booqi-architect.md)) | Arquitecta | Analiza el dominio, escribe el backlog, delega, y además implementa el esqueleto: módulos Gradle, Koin, `Navigator`/`Destination`, convenciones. Carta: [`architect/CHARTER.md`](architect/CHARTER.md). |
+| Nara ([`booqi-domain-data`](../.cursor/agents/booqi-domain-data.md)) | Domain & Data | Entidades, casos de uso, repositorios, datasources, DTOs. Sin UI. |
+| Lina ([`booqi-compose-ui`](../.cursor/agents/booqi-compose-ui.md)) | Compose UI | Design system y la tríada MVI de cada pantalla. Habla con el dominio solo por casos de uso. |
+| Noa ([`booqi-platform-integration`](../.cursor/agents/booqi-platform-integration.md)) | Platform Integration | `androidApp` / `iosApp`, `expect`/`actual`, SDKs de plataforma. Corre al final del slice y lo demuestra con un build real. |
+| Iris ([`booqi-design`](../.cursor/agents/booqi-design.md)) | Diseño | Actualiza `docs/design` desde una referencia que ya existe. No escribe Compose ni inventa pantallas. |
+| Vera ([`booqi-code-quality`](../.cursor/agents/booqi-code-quality.md)) | Calidad de código | Revisa el diff contra las reglas de KMP, Compose, MVI y DDD de este repo. No implementa el ticket. |
+| Nora ([`booqi-security`](../.cursor/agents/booqi-security.md)) | Seguridad | Revisa auth, RLS, secretos, Supabase y los SDK de identidad. No opina de estilo. |
+| Rita ([`booqi-qa`](../.cursor/agents/booqi-qa.md)) | QA | Recorre los escenarios Gherkin del ticket. No se conforma con que compile. |
+| Lía ([`booqi-git-flow`](../.cursor/agents/booqi-git-flow.md)) | Git flow | El único rol que hace commit, push y abre el PR. Un commit por ticket, mensaje concreto. |
+| Leo ([`booqi-ci`](../.cursor/agents/booqi-ci.md)) | CI | Lee los checks del PR. En verde, o si no hay checks, marca `done`. En rojo, `blocked`. No arregla el código. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
 todavía no cubre está en [`GAPS.md`](GAPS.md).
