@@ -6,12 +6,19 @@ what has bitten us" reference, so the role files can point here instead of repea
 
 ## Running a role
 
+The agent workbench lives in [`workspace/`](../workspace/README.md). The architect
+turns a request into one markdown ticket per task; every role moves that ticket
+through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
+`blocked`) and writes a notification. Only `booqi-git-flow` commits, pushes, and
+opens the PR. Nobody merges it.
+
 The `.claude/agents/booqi-*.md` files are **not** auto-registered as `subagent_type` values
 (verified: `Agent type 'booqi-domain-data' not found`). To run a role on a ticket, spawn a
 `general-purpose` agent with `model: sonnet`, and paste into the prompt: (1) the role file's full
-content, (2) the issue body, (3) the doc section it references, (4) the existing code patterns to
-match. Brief it on state you have **verified** (see "Dependency state" below), not state you assume.
-To run several roles at once, give each its own worktree (see "Parallel work in git worktrees").
+content, (2) the ticket file in `workspace/backlog/tickets/`, (3) the doc section it references,
+(4) the existing code patterns to match. Brief it on state you have **verified** (see "Dependency
+state" below), not state you assume. To run several roles at once, give each its own worktree
+(see "Parallel work in git worktrees").
 
 ## Reading the code: graphify first
 
@@ -34,7 +41,13 @@ Then read only the files the graph pointed you to.
 
 ## Ticket flow and dependencies
 
-- One branch per ticket (`feature/<issue>-<slug>`), PR into `main`, never merge your own PR.
+The workbench copies this flow into markdown (`workspace/PROTOCOL.md`). A few
+rules change for agents: the ticket id is `T-001`, the branch is
+`feature/T-001-<slug>`, and a role other than git-flow does not create the
+branch, commit, or PR. Merging into `main` stays a human decision.
+
+- One branch per ticket (`feature/<issue>-<slug>`, or `feature/T-001-<slug>` on
+  the workbench), PR into `main`, never merge your own PR.
 - **Dependency state — check, don't assume.** Before branching, run `gh pr list` and
   `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, branch from
   that PR's branch and open the PR with that branch as base (say so, and note "retarget to `main`
@@ -50,11 +63,13 @@ Then read only the files the graph pointed you to.
   merge in dependency order.
 - **Close keywords are greedy.** Any `Closes/Fixes #N` in a PR body closes `#N`, even in a sentence
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
-- Feature wiring is a separate fast-follow PR owned by Architect (see `docs/ARCHITECTURE.md`
-  § Wiring a feature in). A `role:compose-ui` PR lists what Architect must add under a
-  "For Architect" heading and does not edit those files.
-- Doc/process-only changes (`docs/`, `.claude/agents/`, `README.md`) go straight to `main`; source
-  code goes through a PR.
+- Feature wiring is a separate ticket owned by Architect (see `docs/ARCHITECTURE.md`
+  § Wiring a feature in). A `role:compose-ui` ticket lists what Architect must add under
+  "Para el arquitecto" and does not edit those files. Git-flow opens the wiring work as
+  its own PR after the UI PR is on `main`. Do not stack it.
+- A person may commit doc/process-only changes (`docs/`, `.claude/agents/`,
+  `workspace/`, `README.md`) straight to `main`. The workbench does not: git-flow
+  opens a PR for those too. Source code always goes through a PR.
 
 ## Parallel work in git worktrees
 

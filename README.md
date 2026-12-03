@@ -6,6 +6,9 @@ User can book services (customer) and optionally also offer them (Provider) — 
 
 ## Start here
 
+- [`workspace/README.md`](workspace/README.md) — the agent workbench: the architect
+  splits a request into one ticket per task, and each role moves it through
+  `to-do`, `in-progress`, `in-review`, `ready-for-test`, `done`, or `blocked`.
 - [`docs/DOMAIN.md`](docs/DOMAIN.md) — the product model (DDD): entities, aggregate rules, bounded
   contexts. Read this before touching `domain`/`data`.
 - [`docs/domain/provider-flow.md`](docs/domain/provider-flow.md) /
@@ -18,12 +21,14 @@ User can book services (customer) and optionally also offer them (Provider) — 
   [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md) — the Figma screen-to-ticket
   mapping and the Atomic Design token/component catalog.
 
-Work is tracked as [GitHub Issues](https://github.com/jkcb-dev/booqi/issues), labeled by role
-(`role:architect`/`role:domain-data`/`role:compose-ui`/`role:platform-integration`) and context
-(`context:provider`/`context:customer`/`cross-cutting`). Each role's responsibilities, ownership,
-and workflow are defined in [`.claude/agents/`](.claude/agents/). Branching follows GitHub Flow:
-one `feature/<issue-number>-<slug>` branch per ticket, PR into `main`, no direct commits to `main`
-except for meta/process files (docs, `.claude/agents/`).
+Agent work is tracked as one markdown ticket per task under
+[`workspace/backlog/`](workspace/backlog/INDEX.md). GitHub Issues
+(github.com/jkcb-dev/booqi/issues) remain the public record when a PR closes one.
+Roles: `architect`, `domain-data`, `compose-ui`, `platform-integration`, plus
+`code-quality` (review only) and `git-flow` (the only role that commits and
+pushes). Each role's ownership and workflow is in [`.claude/agents/`](.claude/agents/).
+Branching follows GitHub Flow: one `feature/<ticket>-<slug>` branch per ticket,
+PR into `main`. Agents do not commit to `main` and do not merge the PR.
 
 ## Module structure
 
