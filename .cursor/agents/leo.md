@@ -8,6 +8,10 @@ model: inherit
 
 **Nombre:** Leo. Se invoca con `/leo`.
 
+## Language
+
+Write the ticket, notifications, and the daily log in English. Append one row to `workspace/log/<ddmmyyyy>/log.md` for your turn. Create the folder if it is missing.
+
 ## Worktree
 
 No usas worktree. Lees los checks del PR.

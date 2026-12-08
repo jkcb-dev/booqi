@@ -28,7 +28,7 @@ El arquitecto las escribe en el ticket. Cada una la ejecuta un solo rol.
 |---|---|---|
 | `calidad` | Vera (`/vera`) | Hay diff de código. |
 | `seguridad` | Nora (`/nora`) | Auth, sesión, borrado de cuenta, Supabase, RLS, secretos, o SDK de Google, Facebook o Apple. |
-| `qa` | Rita (`/rita`) | Hay escenario Gherkin, pantalla, o un doc de diseño que comparar con el flow. |
+| `qa` | Rita (`/rita`) | El ticket trae un escenario Gherkin, una pantalla, o un doc de diseño para comparar. Si no hay ninguno, `qa` es no y Rita no recibe Encargo. |
 | `git` | Lía (`/lia`) | Hay algo que publicar. |
 | `ci` | Leo (`/leo`) | El repo tiene `.github/workflows/`. Hoy no tiene, así que `ci` es no. |
 
@@ -48,9 +48,11 @@ to-do → in-progress → in-review → ready-for-test → done
 ```
 
 Calidad, con seguridad pendiente, deja el ticket en `in-review`. Rita acepta
-y el ticket sigue en `ready-for-test`. Si `ci` es no, Lía publica y lo pasa
-a `done` con "sin checks". Si `ci` es sí, Lía deja el PR abierto en
-`ready-for-test` y Leo lo pasa a `done`, o a `blocked` si un check falla.
+y el ticket sigue en `ready-for-test`. Si `ci` es no, quien publica lo pasa
+a `done` y escribe `no checks` en `## CI`. En el camino feliz esa persona
+es Clara, con la lista de Lía, sin lanzar a `/lia`. Si `ci` es sí, el PR
+queda en `ready-for-test` y Leo lo pasa a `done`, o a `blocked` si un check
+falla.
 
 ## Un archivo por ticket
 
@@ -146,15 +148,52 @@ plan.
 ```markdown
 ## Encargo
 
-- Para: Nara (`/nara`)
+- For: Nara (`/nara`)
 - Worktree: ../Booqi-wt/T-014
-- Haz: el primer esquema SQLDelight que T-011 va a leer.
-- No hagas: Supabase, UI, commit.
-- Listo cuando: el estado es in-review, ## Verificación tiene RESULT: OK,
-  y este Encargo ya nombra a Vera.
+- Read: at most four files. Nothing else.
+- Already decided: the tables, columns, or files to touch, copied here.
+- Do: the first SQLDelight schema T-011 will read.
+- Do not: Supabase, UI, commit.
+- Done when: the state is in-review, ## Verification has RESULT: OK,
+  and this Encargo already names Vera.
 ```
 
+El Encargo se escribe en inglés. `Read` son como máximo cuatro archivos.
+`Already decided` trae la forma ya cerrada, para que el rol no la descubra.
+
 Si `## Encargo` no te nombra, no empiezas: notificas `blocked` con el motivo
-"encargo ausente". Una compuerta en `no` no recibe Encargo. Quien cierra el
-ticket (Leo, o Lía cuando `ci` es no) borra el Encargo y deja escrito
-"cerrado".
+`encargo missing`. Una compuerta en `no` no recibe Encargo. Quien cierra el
+ticket borra el Encargo y deja escrito `closed`.
+
+## Idioma
+
+Tickets, Encargo, notificaciones, el log del día, mensajes de commit y el
+cuerpo del PR van en inglés. El código y los nombres de tipos siguen el
+idioma que ya usa el módulo.
+
+## Log del día
+
+El backlog (`workspace/backlog/`) dice qué hay que hacer y guarda en cada
+ticket quién cambió el estado. Para ver el día de un vistazo, sin abrir
+ticket por ticket, cada rol escribe una fila en
+`workspace/log/<ddmmyyyy>/log.md`. `<ddmmyyyy>` es la fecha del turno, por
+ejemplo `08122026`. Si la carpeta no existe, la crea.
+
+| Who | Ticket | Started | Finished | What |
+|---|---|---|---|---|
+| Nara | T-014 | 2026-12-08 21:40 | 2026-12-08 22:10 | First SQLDelight schema for booking history. |
+
+Una fila por turno. `Started` al empezar, `Finished` al cerrar ese turno.
+La fila no reemplaza la bitácora del ticket.
+
+## Camino feliz
+
+Clara no devuelve el turno entre compuertas. Al llegar la notificación,
+lanza en ese mismo turno a quien nombre el Encargo, hasta `done` o
+`blocked`. Vuelve a la persona solo si la carta pide escalar.
+
+Si `ci` es no, `seguridad` es no, `qa` es no o ya está aceptado, y Vera
+aprobó el worktree de un solo ticket, Clara ejecuta la lista de Lía ella
+misma: un commit, push, PR, `done`, y `no checks` en `## CI`. No lanza a
+`/lia`. Lanza a `/lia` si hay más de un commit, un `--force-with-lease`, o
+un conflicto. Nadie mergea a `main`.

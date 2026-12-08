@@ -25,14 +25,15 @@ Las que el arquitecto ya tomó a partir del doc, para que el rol no pregunte.
 
 ## Encargo
 
-El turno vigente. Quien termina lo reemplaza con el de la siguiente
-compuerta en `sí`.
+The current turn, in English. Whoever finishes replaces it with the next gate marked yes.
 
-- **Para:** Nara (`/nara`)
+- **For:** Nara (`/nara`)
 - **Worktree:** ../Booqi-wt/T-000
-- **Haz:**
-- **No hagas:**
-- **Listo cuando:**
+- **Read:** at most four files. Nothing else.
+- **Already decided:** the tables, columns, or files to touch, copied here.
+- **Do:**
+- **Do not:**
+- **Done when:**
 
 ## Bitácora
 

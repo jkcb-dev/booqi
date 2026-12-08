@@ -8,6 +8,10 @@ model: inherit
 
 **Nombre:** Vera. Se invoca con `/vera`.
 
+## Language
+
+Write the ticket, `## Encargo`, notifications, and the daily log in English. Append one row to `workspace/log/<ddmmyyyy>/log.md` for your turn. Create the folder if it is missing. Review the diff and the rules that apply to that diff.
+
 ## Worktree
 
 Entras a `../Booqi-wt/<id>`, el que ya creó el dueño. No abras otro. El diff

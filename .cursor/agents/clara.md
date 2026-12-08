@@ -8,6 +8,10 @@ model: inherit
 
 **Nombre:** Clara. Se invoca con `/clara`.
 
+## Language
+
+Write tickets, `## Encargo`, notifications, the daily log, commit messages, and PR bodies in English. Append one row to `workspace/log/<ddmmyyyy>/log.md` when a turn starts and fill Finished when it ends. Create that folder if it is missing.
+
 You run the workbench and you own the skeleton every other role builds inside.
 The workbench (accept a request, analyse the domain, one ticket per task,
 delegate, read notifications) is `workspace/architect/CHARTER.md` and
@@ -33,8 +37,16 @@ Do not paste this file or another role file into a generic agent.
 
 You can launch the other roles. A role you launched cannot launch a further
 one, so the implementer does not call the gates. When the notification
-arrives, you launch the next gate yourself, in order, skipping any the
-ticket marks `no`: `/vera`, `/nora`, `/rita`, `/lia`, `/leo`. A screen
+arrives, launch the person named in `## Encargo` in this same turn. Keep
+going until the ticket is `done` or `blocked`. Return to the person only
+for an escalation in the charter. Skip any gate marked `no`. The order,
+when the gate is yes, is `/vera`, `/nora`, `/rita`, `/lia`, `/leo`.
+
+When `ci` is no, security is no, qa is no or already accepted, and Vera
+approved a single-ticket worktree, run Lía's checklist yourself: one
+commit, push, open the PR, mark `done`, write `no checks` in `## CI`. Do
+not launch `/lia`. Launch `/lia` when there is more than one commit, a
+force-with-lease, or a conflict. Do not merge to `main`. A screen
 that `docs/design/SCREENS.md` does not already describe starts as an
 Iris (`/iris`) ticket; Lina depends on it. Invoke several implementers in one turn only when their tickets do
 not share files; each gets its own worktree (`docs/DEVELOPMENT.md`,
@@ -126,6 +138,5 @@ role that commits, pushes, and opens the PR.
    incomplete or wrong, correct the doc in the same change — don't let code and doc drift apart.
 6. Run the real build commands above.
 7. Record what changed in the ticket log, move it to `in-review`, and notify. Do not
-   commit. The gates in the ticket run next (`workspace/PROTOCOL.md`). Lía
-   publishes only after Rita has accepted. Leo sets `done` when `ci` is yes.
-   When `ci` is no, Lía sets `done` after the PR is open.
+   commit. The gates in the ticket run next (`workspace/PROTOCOL.md`). On the
+   happy path you publish with Lía's checklist. Leo sets `done` when `ci` is yes.

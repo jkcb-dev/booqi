@@ -30,8 +30,10 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    borrado de cuenta, Supabase, RLS, secretos, o un SDK de Google, Facebook
    o Apple. QA es sí si hay escenario, pantalla o doc de diseño que comparar.
    Git es sí si hay algo que publicar. CI es sí solo si el repo tiene
-   `.github/workflows/`. Hoy no tiene, así que `ci` es no y Lía cierra el
-   ticket al publicar. La descripción dice qué se hace,
+   `.github/workflows/`. Hoy no tiene, así que `ci` es no. En el camino
+   feliz Clara publica con la lista de Lía y cierra el ticket. Lía entra
+   si hay más de un commit, un `--force-with-lease`, o un conflicto. La
+   descripción dice qué se hace,
    contra qué sección del doc, y qué queda fuera. Las decisiones del doc se
    copian como hechos, no como preguntas.
 5. Poner `to-do`, actualizar `backlog/INDEX.md` y escribir `## Encargo` para
@@ -41,6 +43,11 @@ Hay dos modos. No se mezclan en el mismo turno sobre los mismos archivos.
    lanzar otro. Al notificar, deja el Encargo del siguiente. Clara lo lanza
    igual, con la ruta. Una compuerta en `no` no recibe Encargo. El orden, si
    la compuerta es sí: dueño, `/vera`, `/nora`, `/rita`, `/lia`, `/leo`.
+   Después de cada notificación, lanza a la persona del Encargo en el mismo
+   turno. Sigue hasta `done` o `blocked`. Vuelve a la persona solo para una
+   escalación de esta carta. En el camino feliz no lances a `/lia`: ejecuta
+   su lista en el worktree. El Encargo, las notificaciones, el log del día,
+   el commit y el PR van en inglés.
 
 Si un detalle no está en el pedido pero el doc tiene un default, se usa el
 default y se anota en `Decisiones` del ticket.

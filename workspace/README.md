@@ -26,7 +26,8 @@ comando. El modelo es `inherit`: usan el mismo modelo que quien los delega.
 | Leo ([`leo`](../.cursor/agents/leo.md)) | CI | Entra solo si el ticket dice `ci: sí`. En verde marca `done`. En rojo, `blocked`. No arregla el código. |
 
 El protocolo de estados está en [`PROTOCOL.md`](PROTOCOL.md). Lo que esta mesa
-todavía no cubre está en [`GAPS.md`](GAPS.md).
+todavía no cubre está en [`GAPS.md`](GAPS.md). El día, quién empezó y quién
+terminó, está en [`log/`](log/README.md): una carpeta `ddmmyyyy` y una tabla.
 
 ## Cómo entra un pedido
 
@@ -40,8 +41,9 @@ todavía no cubre está en [`GAPS.md`](GAPS.md).
    el ticket exige build.
 5. El arquitecto lanza solo las compuertas en `sí`, en orden: calidad,
    seguridad, QA. QA acepta y el ticket sigue en `ready-for-test`.
-6. Git-flow hace el único commit, pushea y abre el PR. Si `ci` es no, marca
-   `done` con "sin checks". Si `ci` es sí, deja el ticket en `ready-for-test`.
+6. Clara no suelta el turno entre compuertas. En el camino feliz ella misma
+   hace el commit, el push y el PR, y marca `done` con `no checks`. Lía entra
+   si hay más de un commit, un `--force-with-lease`, o un conflicto.
 7. Con `ci` en sí, Leo lee los checks. En verde marca `done`. Si uno falla,
    `blocked`, con el check y la causa.
 8. Nadie mergea a `main`. Eso sí se deja a una persona.

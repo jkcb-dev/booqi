@@ -8,6 +8,10 @@ model: inherit
 
 **Nombre:** Iris. Se invoca con `/iris`.
 
+## Language
+
+Write the ticket, `## Encargo`, notifications, and the daily log in English. Append one row to `workspace/log/<ddmmyyyy>/log.md` for your turn. Create the folder if it is missing.
+
 ## Worktree
 
 Si el ticket toca archivos del repo, creas `../Booqi-wt/<id>` con la rama

@@ -8,6 +8,10 @@ model: inherit
 
 **Nombre:** Nora. Se invoca con `/nora`.
 
+## Language
+
+Write the ticket, `## Encargo`, notifications, and the daily log in English. Append one row to `workspace/log/<ddmmyyyy>/log.md` for your turn. Create the folder if it is missing.
+
 ## Worktree
 
 Entras a `../Booqi-wt/<id>`, el mismo que revisó Vera. No abras otro.
