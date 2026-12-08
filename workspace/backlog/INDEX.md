@@ -19,12 +19,10 @@ que el código tiene hoy.
 | T-011 | Historial de reservas offline | to-do | Nara | T-014 |
 | T-012 | Lista de Mis reservas | done | Lina | ninguno |
 | T-013 | Tokens reales del design system | done | Lina | ninguno |
-| T-014 | Primer esquema SQLDelight | to-do | Nara | ninguno |
+| T-014 | Primer esquema SQLDelight | done | Nara | ninguno |
 | T-015 | Datasources reales en Supabase | to-do | Nara | T-014 |
 | T-016 | Documentar el hook de graphify | done | Clara | ninguno |
 
 Siguiente id: `T-017`.
 
-Abiertos, en este orden: T-014 primero, en `../Booqi-wt/T-014`.
-T-015 espera a que T-014 esté en `done`, y recién ahí abre
-`../Booqi-wt/T-015`. T-011 abre `../Booqi-wt/T-011` en ese mismo momento.
+Abiertos: T-011 y T-015. T-014 está `done` en `feature/T-014-esquema-local`, todavía sin merge a `main`. Esos dos no abren worktree hasta que esa rama esté en `main`.

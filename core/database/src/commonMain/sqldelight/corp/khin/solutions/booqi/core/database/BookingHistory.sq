@@ -1,0 +1,30 @@
+-- Local cache of a Customer's bookings (T-014). One row is one Booking.
+-- Column names and nullability follow Booking, not the Postgres bookings table.
+-- scheduledAt and the Instant columns are ISO-8601 text. No adapters.
+-- INTEGER columns that are Int on Booking use AS Int (SQLDelight's default is Long).
+import kotlin.Int;
+
+CREATE TABLE bookingHistory (
+  id TEXT NOT NULL PRIMARY KEY,
+  providerId TEXT NOT NULL,
+  serviceId TEXT NOT NULL,
+  customerId TEXT NOT NULL,
+  scheduledAt TEXT NOT NULL,
+  durationMinutesSnapshot INTEGER AS Int NOT NULL,
+  priceCentsSnapshot INTEGER AS Int NOT NULL,
+  requestedAt TEXT NOT NULL,
+  status TEXT NOT NULL,
+  deliveryAddressLine TEXT,
+  deliveryAddressLat REAL,
+  deliveryAddressLng REAL,
+  customerNote TEXT,
+  reasonCode TEXT,
+  reasonNote TEXT,
+  ratingStars INTEGER AS Int,
+  ratingComment TEXT,
+  respondedAt TEXT,
+  completedAt TEXT,
+  customerNameSnapshot TEXT,
+  serviceTitleSnapshot TEXT,
+  providerNameSnapshot TEXT
+);
