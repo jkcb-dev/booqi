@@ -348,7 +348,7 @@ class BookingDetailViewModelTest {
     }
 
     @Test
-    fun `cancelling someone else's booking is refused`() = runTest(testDispatcher) {
+    fun `someone else's booking is not shown and cannot be cancelled`() = runTest(testDispatcher) {
         fixture.booking("b1", BookingStatus.CONFIRMED, LocalDateTime(2026, 10, 12, 10, 0), customerId = "other")
         val viewModel = fixture.detailViewModel()
         start(viewModel, "b1")
@@ -359,7 +359,8 @@ class BookingDetailViewModelTest {
             BookingDetailAction.ConfirmCancel,
         )
 
-        assertEquals("No autorizado", viewModel.state.value.actionError)
+        assertEquals(DomainError.Unauthorized, viewModel.state.value.error)
+        assertNull(viewModel.state.value.booking)
         assertEquals(BookingStatus.CONFIRMED, fixture.bookings.stored("b1").status)
     }
 

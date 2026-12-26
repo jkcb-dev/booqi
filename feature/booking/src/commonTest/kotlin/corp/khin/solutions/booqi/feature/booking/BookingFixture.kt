@@ -20,6 +20,7 @@ import corp.khin.solutions.booqi.domain.usecase.GenerarTimeSlotsUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerCalificacionesDelProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerHorarioUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerMiDireccionUseCase
+import corp.khin.solutions.booqi.domain.usecase.ObtenerMiPerfilDeProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerReservaUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerServicioUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerTimeSlotsDisponiblesUseCase
@@ -66,6 +67,11 @@ class BookingFixture {
     private val availableSlots = ObtenerTimeSlotsDisponiblesUseCase(
         availability, profiles, bookings, GenerarTimeSlotsUseCase(), clock, TimeZone.UTC,
     )
+    private val obtenerReserva = ObtenerReservaUseCase(
+        currentUser,
+        ObtenerMiPerfilDeProveedorUseCase(users, profiles),
+        bookings,
+    )
     private val lookups = BookingLookups(
         ObtenerServicioUseCase(services),
         VerPerfilProveedorUseCase(profiles, services, ObtenerCalificacionesDelProveedorUseCase(bookings)),
@@ -106,7 +112,7 @@ class BookingFixture {
     )
 
     fun detailViewModel() = BookingDetailViewModel(
-        obtenerReserva = ObtenerReservaUseCase(bookings),
+        obtenerReserva = obtenerReserva,
         cancelarReserva = CancelarReservaClienteUseCase(currentUser, bookings, clock, TimeZone.UTC),
         lookups = lookups,
         clock = clock,
@@ -120,7 +126,7 @@ class BookingFixture {
     )
 
     fun rateViewModel() = RateBookingViewModel(
-        obtenerReserva = ObtenerReservaUseCase(bookings),
+        obtenerReserva = obtenerReserva,
         calificarCita = CalificarCitaUseCase(
             currentUser,
             bookings,

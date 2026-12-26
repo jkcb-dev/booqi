@@ -174,7 +174,8 @@ class FakeProviderProfileRepository(profiles: List<ProviderProfile> = emptyList(
             .asSuccess()
     }
 
-    override suspend fun findByUserId(userId: String) = NOT_USED.asFailure()
+    override suspend fun findByUserId(userId: String): DomainResult<ProviderProfile?> =
+        byId.values.firstOrNull { it.userId == userId }.asSuccess()
     override suspend fun anonymizeProfile(profileId: String) = NOT_USED.asFailure()
 }
 
