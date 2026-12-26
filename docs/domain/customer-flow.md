@@ -362,6 +362,11 @@ Escenario: Un Cliente sin reservas ve su historial vacío
   Dado que el Cliente no ha hecho ninguna reserva
   Cuando abre "Mis reservas"
   Entonces ve una lista vacía, no un error
+
+Escenario: Solo las dos partes pueden ver una reserva
+  Dado una reserva de un Cliente con un Proveedor
+  Cuando la abre alguien que no es ese Cliente ni ese Proveedor (o no hay sesión)
+  Entonces se rechaza como no autorizado y no ve la dirección, la nota ni ningún otro dato
 ```
 
 ### Notas de implementación (#26 — Compose UI, `feature:booking`)

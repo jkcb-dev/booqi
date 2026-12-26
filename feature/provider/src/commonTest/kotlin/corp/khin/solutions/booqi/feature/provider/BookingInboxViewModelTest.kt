@@ -12,10 +12,12 @@ import corp.khin.solutions.booqi.domain.model.User
 import corp.khin.solutions.booqi.domain.usecase.AceptarReservaUseCase
 import corp.khin.solutions.booqi.domain.usecase.CancelarReservaAceptadaUseCase
 import corp.khin.solutions.booqi.domain.usecase.CompletarCitaUseCase
+import corp.khin.solutions.booqi.domain.usecase.ObtenerMiPerfilDeProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerReservaUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerReservasDelProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerServiciosDelProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerSolicitudesPendientesUseCase
+import corp.khin.solutions.booqi.domain.usecase.ObtenerUsuarioActualUseCase
 import corp.khin.solutions.booqi.domain.usecase.ObtenerUsuarioPublicoUseCase
 import corp.khin.solutions.booqi.domain.usecase.RechazarReservaUseCase
 import kotlinx.coroutines.Dispatchers
@@ -60,6 +62,7 @@ class BookingInboxViewModelTest {
     private val bookings = FakeBookingRepository()
     private val services = FakeServiceRepository()
     private val users = FakeUserAccounts()
+    private val profiles = FakeProviderProfileRepository()
 
     // Saturday 3 October 2026, midday UTC (the provider's wall clock too: the tests use TimeZone.UTC).
     private val now = Instant.parse("2026-10-03T12:00:00Z")
@@ -75,11 +78,17 @@ class BookingInboxViewModelTest {
         Dispatchers.resetMain()
     }
 
+    private fun obtenerReserva() = ObtenerReservaUseCase(
+        ObtenerUsuarioActualUseCase(users),
+        ObtenerMiPerfilDeProveedorUseCase(users, profiles),
+        bookings,
+    )
+
     private fun newViewModel() = BookingInboxViewModel(
         queries = BookingInboxQueries(
             pendingRequests = ObtenerSolicitudesPendientesUseCase(bookings, clock),
             agenda = ObtenerReservasDelProveedorUseCase(bookings),
-            booking = ObtenerReservaUseCase(bookings),
+            booking = obtenerReserva(),
             services = ObtenerServiciosDelProveedorUseCase(services),
             users = ObtenerUsuarioPublicoUseCase(users),
         ),
@@ -89,7 +98,7 @@ class BookingInboxViewModelTest {
             complete = CompletarCitaUseCase(bookings, clock),
             cancel = CancelarReservaAceptadaUseCase(bookings),
         ),
-        currentProvider = testCurrentProvider(users = users),
+        currentProvider = testCurrentProvider(users = users, profiles = profiles),
         clock = clock,
         timeZone = TimeZone.UTC,
     )
@@ -202,7 +211,7 @@ class BookingInboxViewModelTest {
                 queries = BookingInboxQueries(
                     pendingRequests = ObtenerSolicitudesPendientesUseCase(bookings, clock),
                     agenda = ObtenerReservasDelProveedorUseCase(bookings),
-                    booking = ObtenerReservaUseCase(bookings),
+                    booking = obtenerReserva(),
                     services = ObtenerServiciosDelProveedorUseCase(services),
                     users = ObtenerUsuarioPublicoUseCase(users),
                 ),

@@ -77,7 +77,7 @@ val domainModule = module {
     factory { ObtenerTimeSlotsDisponiblesUseCase(get(), get(), get(), get()) }
     factory { SolicitarReservaUseCase(get(), get(), get(), get(), get()) }
     factory { ObtenerSolicitudesPendientesUseCase(get()) }
-    factory { ObtenerReservaUseCase(get()) }
+    factory { ObtenerReservaUseCase(get(), get(), get()) }
     factory { ObtenerReservasDelProveedorUseCase(get()) }
     factory { ObtenerCalificacionesDelProveedorUseCase(get()) }
     // Catalog (Cliente · Búsqueda, #20). BuscarServicios uses its Clock.System/system-zone defaults.
