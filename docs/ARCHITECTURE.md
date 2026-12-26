@@ -1,8 +1,8 @@
 # Booqi Architecture Reference
 
 Canonical home for structural decisions that don't belong in `docs/DOMAIN.md` (that's the product
-model) — this is the codebase's shape. Referenced by `.cursor/agents/clara.md` and
-`.cursor/agents/lina.md` rather than duplicated there, so it only needs updating once.
+model) — this is the codebase's shape. Referenced by `agents/clara.md` and
+`agents/desarrollador.md` rather than duplicated there, so it only needs updating once.
 
 ## Module graph
 
@@ -40,41 +40,27 @@ something is a new module or belongs in an existing one, default to extending an
 splitting later is cheap, over-splitting early isn't. (`feature:account` is the one such case so far:
 Identity's screens are reached from every session and are not part of any of them.)
 
-## Cross-cutting file ownership (avoids collisions as ticket count grows)
+## Cross-cutting files (avoids collisions as issue count grows)
 
-These files get touched by multiple tickets over time. Ownership stays with **Architect**, even
-though other roles' tickets will often need something added to them:
+Several issues end up needing these, so only one issue at a time edits them (`agents/clara.md`
+schedules it):
 
-- `core:navigation/Destination.kt` — new destinations get added here as features land. A
-  `role:domain-data` or `role:compose-ui` ticket that needs a new destination should note it in
-  its PR description rather than editing this file directly; Architect adds it.
-- `shared/.../di/InitKoin.kt` — the list of Koin modules registered at startup. Same pattern: new
-  feature/domain modules get their Koin module added here by Architect, not by whichever ticket
-  introduced them, to avoid two tickets racing on the same file.
+- `core:navigation/Destination.kt`: new destinations.
+- `shared/.../di/InitKoin.kt`: the Koin modules registered at startup.
+- `shared/build.gradle.kts` and `shared/.../App.kt`: the module dependency and the `when` branch
+  that renders a screen.
 
-This is a deliberate chokepoint, not bureaucracy for its own sake — it's the one place collisions
-between parallel tickets would otherwise happen silently.
+## Wiring a feature in
 
-## Wiring a feature in (who does what)
+A new module scaffold that the policy table already approves is a `settings.gradle.kts`
+`include(...)` plus a `build.gradle.kts` copied from `feature:browse` with only the `namespace`
+changed. A module **not** in the table is decided with the user.
 
-Landing a feature touches several files with different owners. The split, settled while shipping
-#13/#14:
+The screen, its ViewModel, its Koin module and its wiring ship in **one PR**, so it can be run on
+a simulator and screenshotted (see `docs/DEVELOPMENT.md`). If another issue is using the shared
+files, the wiring waits for it.
 
-| Step | File(s) | Owner |
-|---|---|---|
-| Create a **pre-approved** module scaffold (one of the three in the policy table above) | `settings.gradle.kts` `include(...)` + `feature/<x>/build.gradle.kts`, copied from `feature:browse` with only the `namespace` changed | `role:compose-ui`, inside its first ticket for that module. Creating a module *not* in the policy table is Architect's call. |
-| Screens, ViewModel, `<x>Module` Koin module | `feature/<x>/**` | `role:compose-ui` |
-| New `Destination` entries | `core:navigation/Destination.kt` | Architect |
-| Register the Koin module | `shared/.../di/InitKoin.kt` | Architect |
-| Module dependency + `when` branch that renders the screen | `shared/build.gradle.kts`, `shared/.../App.kt` | Architect |
-
-So a feature ships as **two PRs**: the `role:compose-ui` PR (ends with a "For Architect" section
-listing the exact lines needed), then an Architect **wiring PR** stacked on or following it. The
-wiring PR is also where the feature is first reachable, so it's where it gets **run on a simulator
-and screenshotted** (see `docs/DEVELOPMENT.md`). A compose-ui PR alone compiles but shows nothing
-new in the running app — that is expected, not a bug.
-
-Until a real entry point exists, the wiring PR may add a clearly-commented TEMPORARY navigation
+Until a real entry point exists, the PR may add a clearly-commented TEMPORARY navigation
 affordance in `App.kt` so the flow is reachable; it is removed when the real trigger lands. (The one
 for Provider mode is gone: #58 replaced it with the profile's "Convertirme en Proveedor" and the
 bottom navigation.)

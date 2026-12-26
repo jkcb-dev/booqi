@@ -6,9 +6,7 @@ User can book services (customer) and optionally also offer them (Provider) — 
 
 ## Start here
 
-- [`workspace/README.md`](workspace/README.md) — the agent workbench: the architect
-  splits a request into one ticket per task, and each role moves it through
-  `to-do`, `in-progress`, `in-review`, `ready-for-test`, `done`, or `blocked`.
+- [`AGENTS.md`](AGENTS.md) — the agent roles and the rules they follow.
 - [`docs/DOMAIN.md`](docs/DOMAIN.md) — the product model (DDD): entities, aggregate rules, bounded
   contexts. Read this before touching `domain`/`data`.
 - [`docs/domain/provider-flow.md`](docs/domain/provider-flow.md) /
@@ -21,14 +19,8 @@ User can book services (customer) and optionally also offer them (Provider) — 
   [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md) — the Figma screen-to-ticket
   mapping and the Atomic Design token/component catalog.
 
-Agent work is tracked as one markdown ticket per task under
-[`workspace/backlog/`](workspace/backlog/INDEX.md). GitHub Issues
-(github.com/jkcb-dev/booqi/issues) remain the public record when a PR closes one.
-Roles, invoked by the name they chose, in [`.cursor/agents/`](.cursor/agents/):
-`/clara`, `/nara`, `/lina`, `/noa`, `/iris`, `/vera`, `/nora`, `/rita`,
-`/lia` (Lía), and `/leo`. Lía is the only one who commits and pushes. Leo sets
-`done` when the ticket's CI gate is on. With that gate off, Lía sets `done`.
-Branching follows GitHub Flow: one `feature/<ticket>-<slug>` branch per ticket,
+Work is tracked in GitHub Issues (github.com/jkcb-dev/booqi/issues).
+Branching follows GitHub Flow: one `feature/<issue>-<slug>` branch per issue,
 PR into `main`. Agents do not commit to `main` and do not merge the PR.
 
 ## Module structure
@@ -38,14 +30,14 @@ feature:browse                                      ← Compose UI: Catalog/disc
               ↓
             domain                                   ← Shared Domain & Data: entities, use cases
               ↓
-             data                                    ← Shared Domain & Data: repositories, datasources
+             data ← repositorios y datasources
               ↓
 core:common, core:network, core:database,
-core:designsystem, core:navigation                   ← Architect
+core:designsystem, core:navigation
 ```
 
 `feature:booking` y `feature:provider` ya existen. `androidApp`/`iosApp`/`shared` son
-los entry points de plataforma (Noa).
+los entry points de plataforma.
 
 ## Setup for a fresh clone
 
