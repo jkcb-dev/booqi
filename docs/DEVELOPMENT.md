@@ -1,7 +1,7 @@
 # Development Playbook
 
 Shared operational rules. Who does what is in [`AGENTS.md`](../AGENTS.md) and
-[`agents/`](../agents/); product rules live in `docs/DOMAIN.md`, structure in
+[`.cursor/agents/`](../.cursor/agents/); product rules live in `docs/DOMAIN.md`, structure in
 `docs/ARCHITECTURE.md`. This file is "how we work and what has bitten us".
 
 ## Reading the code: graphify first
@@ -42,7 +42,7 @@ Then read only the files the graph pointed you to.
 - **Close keywords are greedy.** Any `Closes/Fixes #N` in a PR body closes `#N`, even in a sentence
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
 - Wiring goes in the same PR as the screen unless another issue is using the shared files
-  (see `agents/clara.md`).
+  (see `.cursor/agents/clara.md`).
 - Source code and agent/process files always go through a PR.
 
 ## Parallel work in git worktrees
@@ -54,7 +54,7 @@ checkout (they switch branches under each other). The developer creates it; revi
 - **Pick a batch that doesn't touch the same files.** Fine: append-only registration lines
   (`domainModule`, `dataModule`, `providerModule`) and different docs sections. Not fine: two
   tickets on the same screen/feature files, or two tickets both editing `App.kt` / `Destination.kt`
-  / `SampleData.kt` — those go sequentially (see `agents/clara.md`).
+  / `SampleData.kt` — those go sequentially (see `.cursor/agents/clara.md`).
 - **Every worktree branches from `origin/main` and its PR targets `main`** — parallel tickets never
   stack on each other. If B needs A's types, B isn't parallel with A.
 - **Fresh worktree setup:** copy `local.properties` from the main checkout (it is gitignored and

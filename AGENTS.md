@@ -8,15 +8,19 @@ verificación).
 
 | Rol | Archivo | Cuándo |
 |---|---|---|
-| Clara, coordina y publica | `agents/clara.md` | siempre, en la conversación principal |
-| Desarrollador | `agents/desarrollador.md` | todo cambio de código |
-| Rita, tests y QA | `agents/rita.md` | cambios de lógica, diseño o navegación |
-| Vera, calidad | `agents/vera.md` | todo cambio de código |
-| Nora, seguridad | `agents/nora.md` | sesión, permisos, datos personales, borrado de cuenta, RLS, secretos, SDK de login |
-| Iris, diseño | `agents/iris.md` | cambio visual sin documentar |
+| Clara, coordina y publica | `.cursor/agents/clara.md` | siempre, en la conversación principal |
+| Desarrollador | `.cursor/agents/desarrollador.md` | todo cambio de código |
+| Rita, tests y QA | `.cursor/agents/rita.md` | cambios de lógica, diseño o navegación |
+| Vera, calidad | `.cursor/agents/vera.md` | todo cambio de código |
+| Nora, seguridad | `.cursor/agents/nora.md` | sesión, permisos, datos personales, borrado de cuenta, RLS, secretos, SDK de login |
+| Iris, diseño | `.cursor/agents/iris.md` | cambio visual sin documentar |
 
 Orden: desarrollador → Rita → Vera → Nora. Cada uno entra solo si le toca.
 Un cambio solo de textos o documentación lleva desarrollador y Vera: sin Rita y sin simulador.
+
+Los roles están definidos en `.cursor/agents/`, en Markdown simple. Con otra herramienta: "Actúa
+según AGENTS.md y .cursor/agents/vera.md. Issue #N, rama X, commit Y." Si no puede lanzar
+subagentes, abre una conversación por rol y pasa el informe a mano.
 
 ## Reglas comunes
 
