@@ -1,3 +1,5 @@
+> Histórico. El trabajo se sigue en GitHub Issues.
+
 # Booqi Backlog (historical)
 
 **Ordenado en la mesa** (`workspace/backlog/INDEX.md`) el 2026-12-03. Este archivo

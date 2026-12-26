@@ -1,3 +1,5 @@
+> **Retirada.** El estado vive en GitHub Issues y los roles en `AGENTS.md`. Se conserva como historial.
+
 # Mesa de trabajo
 
 Los agentes de Booqi no se coordinan por chat. Se coordinan por archivos de este

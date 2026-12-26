@@ -1,25 +1,8 @@
 # Development Playbook
 
-Shared operational rules every role in `.cursor/agents/` follows. Product rules live in
-`docs/DOMAIN.md`, structure in `docs/ARCHITECTURE.md` — this file is the "how we actually work and
-what has bitten us" reference, so the role files can point here instead of repeating it.
-
-## Running a role
-
-The agent workbench lives in [`workspace/`](../workspace/README.md). The architect
-turns a request into one markdown ticket per task; every role moves that ticket
-through `to-do` → `in-progress` → `in-review` → `ready-for-test` → `done` (or
-`blocked`) and writes a notification. Only Lía (`/lia`) commits, pushes, and
-opens the PR on the messy path. Leo (`/leo`) sets `done` when the ticket's `ci` gate is yes.
-On the happy path (`ci` no, security no, qa no or already accepted, Vera approved), Clara runs Lía's checklist in the same turn and writes `no checks`. Tickets, notifications, the daily log, commits, and PR bodies are in English. Nobody merges the PR.
-
-The roles are Cursor project subagents in [`.cursor/agents/`](../.cursor/agents).
-Cursor loads them in the editor, the CLI, and Cloud Agents. Invoke one by name
-(`/nara`, or the Task tool with that subagent type). The brief is the ticket
-path: the turn is that file's `## Encargo`, not a paste of the role. A
-subagent can launch the roles one level down; a role that was itself launched
-cannot launch the next gate, so Clara launches whoever `## Encargo` names. To run several roles at once, give each its own worktree
-(see "Parallel work in git worktrees").
+Shared operational rules. Who does what is in [`AGENTS.md`](../AGENTS.md) and
+[`agents/`](../agents/); product rules live in `docs/DOMAIN.md`, structure in
+`docs/ARCHITECTURE.md`. This file is "how we work and what has bitten us".
 
 ## Reading the code: graphify first
 
@@ -42,13 +25,7 @@ Then read only the files the graph pointed you to.
 
 ## Ticket flow and dependencies
 
-The workbench copies this flow into markdown (`workspace/PROTOCOL.md`). A few
-rules change for agents: the ticket id is `T-001`, the branch is
-`feature/T-001-<slug>`, and a role other than Lía (`/lia`) does not create the
-branch, commit, or PR. Merging into `main` stays a human decision.
-
-- One branch per ticket (`feature/<issue>-<slug>`, or `feature/T-001-<slug>` on
-  the workbench), PR into `main`, never merge your own PR.
+- One branch per issue (`feature/<issue>-<slug>`), PR into `main`, never merge your own PR.
 - **Dependency state — check, don't assume.** Before branching, run `gh pr list` and
   `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, branch from
   that PR's branch and open the PR with that branch as base (say so, and note "retarget to `main`
@@ -57,34 +34,27 @@ branch, commit, or PR. Merging into `main` stays a human decision.
 - **`Closes #N` only fires when the PR merges into `main`.** A stacked PR (base ≠ `main`) won't
   close its issue; close it by hand once the work is on `main`.
 - **Prefer not stacking at all** — wait for the base PR to merge, or put a small follow-up (like an
-  Architect wiring commit) on the *same* PR. Stacking bit us twice: (1) if the base PR is
+  wiring commit) on the *same* PR. Stacking bit us twice: (1) if the base PR is
   squash-merged first, merging the stacked PR sends it into the dead base branch and it never
   reaches `main` (#45 → re-done as #46) — **retarget a stacked PR to `main` before merging it**;
   (2) merging two dependent PRs in the wrong order broke `main` (#47 before #48 → hotfix #49) —
   merge in dependency order.
 - **Close keywords are greedy.** Any `Closes/Fixes #N` in a PR body closes `#N`, even in a sentence
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
-- Feature wiring is a separate ticket owned by Architect (see `docs/ARCHITECTURE.md`
-  § Wiring a feature in). A `role:compose-ui` ticket lists what Architect must add under
-  "Para el arquitecto" and does not edit those files. Lía (`/lia`) opens the wiring work as
-  its own PR after the UI PR is on `main`. Do not stack it.
-- A person may commit doc/process-only changes (`docs/`, `.cursor/agents/`,
-  `workspace/`, `README.md`) straight to `main`. The workbench does not: Lía (`/lia`)
-  opens a PR for those too. Source code always goes through a PR.
+- Wiring goes in the same PR as the screen unless another issue is using the shared files
+  (see `agents/clara.md`).
+- Source code and agent/process files always go through a PR.
 
 ## Parallel work in git worktrees
 
 Several tickets can run at once, **one agent per git worktree** — never two agents in the same
-checkout (they switch branches under each other). Who gets one is
-`workspace/PROTOCOL.md` § Worktrees: Nara, Lina, Noa, Iris, and Clara when she
-is implementing, create `../Booqi-wt/<ticket-id>`. Vera, Nora, Rita, and Lía
-reuse that directory, one at a time. Leo does not use a worktree. By hand:
-`git worktree add ../Booqi-wt/<ticket-id> -b feature/<ticket-id>-<slug> origin/main`.
+checkout (they switch branches under each other). The developer creates it; reviewers reuse it, one at a time. By hand:
+`git worktree add ../Booqi-wt/<issue> -b feature/<issue>-<slug> origin/main`.
 
 - **Pick a batch that doesn't touch the same files.** Fine: append-only registration lines
   (`domainModule`, `dataModule`, `providerModule`) and different docs sections. Not fine: two
   tickets on the same screen/feature files, or two tickets both editing `App.kt` / `Destination.kt`
-  / `SampleData.kt` — those go sequentially (Architect wiring always happens after its UI ticket).
+  / `SampleData.kt` — those go sequentially (see `agents/clara.md`).
 - **Every worktree branches from `origin/main` and its PR targets `main`** — parallel tickets never
   stack on each other. If B needs A's types, B isn't parallel with A.
 - **Fresh worktree setup:** copy `local.properties` from the main checkout (it is gitignored and
@@ -114,7 +84,7 @@ A ticket is verified only when it prints `RESULT: OK`. The table below is what i
 |---|---|
 | domain / data | `./gradlew :domain:build :data:build detekt` + a test per BDD scenario |
 | feature UI | `./gradlew :feature:<x>:build :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 detekt`, plus `grep -rnE 'Color\(0x\|[0-9]\.(dp\|sp)\b' feature/<x>/src` returns nothing |
-| wiring (Architect) / anything visible | Run it on the iOS Simulator and screenshot the real screen — see below |
+| wiring / design or navigation change | Run it on the iOS Simulator and screenshot the real screen — see below |
 
 Running on the iOS Simulator:
 ```bash
