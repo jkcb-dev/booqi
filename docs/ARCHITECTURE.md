@@ -1,8 +1,8 @@
 # Booqi Architecture Reference
 
 Canonical home for structural decisions that don't belong in `docs/DOMAIN.md` (that's the product
-model) — this is the codebase's shape. Referenced by `agents/clara.md` and
-`agents/desarrollador.md` rather than duplicated there, so it only needs updating once.
+model) — this is the codebase's shape. Referenced by `.cursor/agents/clara.md` and
+`.cursor/agents/desarrollador.md` rather than duplicated there, so it only needs updating once.
 
 ## Module graph
 
@@ -42,7 +42,7 @@ Identity's screens are reached from every session and are not part of any of the
 
 ## Cross-cutting files (avoids collisions as issue count grows)
 
-Several issues end up needing these, so only one issue at a time edits them (`agents/clara.md`
+Several issues end up needing these, so only one issue at a time edits them (`.cursor/agents/clara.md`
 schedules it):
 
 - `core:navigation/Destination.kt`: new destinations.
