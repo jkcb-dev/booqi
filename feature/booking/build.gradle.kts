@@ -50,5 +50,8 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.coroutines.test)
         }
+        iosTest.dependencies {
+            implementation("org.jetbrains.compose.ui:ui-test:1.11.1")
+        }
     }
 }

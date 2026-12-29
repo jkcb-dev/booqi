@@ -46,6 +46,9 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+        iosTest.dependencies {
+            implementation("org.jetbrains.compose.ui:ui-test:1.11.1")
+        }
     }
 }
 
