@@ -48,7 +48,9 @@ Si falta algo, pídelo y para.
 - **Tests:** falta un escenario, un test no afirma nada o seguiría pasando con el código mal. En
   un cambio solo de textos o documentación no pidas tests nuevos: basta con que los existentes
   comprueben el texto nuevo.
-- **Alcance:** cambios que el issue no pide. Controles sin texto ni descripción accesible.
+- **Alcance:** cambios que el issue no pide. No cuenta la corrección de `docs/DOMAIN.md` o
+  `docs/ARCHITECTURE.md` que `desarrollador.md` manda hacer y declarar.
+- **Accesibilidad:** controles sin texto ni descripción accesible.
 
 ## Patrones de diseño
 

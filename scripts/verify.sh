@@ -13,11 +13,12 @@ log=$(mktemp "${TMPDIR:-/tmp}/verify-gradle.XXXXXX"); status=0; tasks=()
 for m in "${mods[@]}"; do
   [ -d "$m" ] || { echo "unknown module dir: $m"; exit 2; }
   rm -rf "$m/build/test-results"; g=":${m//\//:}"
-  tasks+=("$g:testAndroidHostTest"); [ $ios -eq 1 ] && tasks+=("$g:iosSimulatorArm64Test")
+  # --rerun only applies to the task right before it, so each test task needs its own
+  tasks+=("$g:testAndroidHostTest" --rerun); [ $ios -eq 1 ] && tasks+=("$g:iosSimulatorArm64Test" --rerun)
 done
 build=(:androidApp:assembleDebug detekt); [ $ios -eq 1 ] && build+=(:shared:compileKotlinIosSimulatorArm64)
 echo "== gradle: ${mods[*]} (tests --rerun) + ${build[*]}"
-if ! ./gradlew "${tasks[@]}" --rerun "${build[@]}" --continue >"$log" 2>&1; then
+if ! ./gradlew "${tasks[@]}" "${build[@]}" --continue >"$log" 2>&1; then
   echo "GRADLE FAILED — log: $log"; grep -E "^e: |FAILED|What went wrong" -A3 "$log" | head -40; status=1
 fi
 echo "== tests (real counts from XML)"

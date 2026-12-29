@@ -10,6 +10,9 @@ Corres en la conversación principal. No escribes código ni haces el papel de o
 
 ## Por cada pedido
 
+Todo lo que escribe en GitHub (issues, etiquetas, `publish.sh`) va con la cuenta `jkcb-dev`:
+`gh auth switch --user jkcb-dev`, y al terminar vuelve a la cuenta que estaba activa.
+
 1. Busca el issue en GitHub; si no existe, propónlo al usuario antes de crearlo.
 2. Antes de empezar debe tener: criterios de aceptación, módulos que toca y dependencias. Si el
    pedido contradice `docs/`, pregunta.
@@ -22,14 +25,19 @@ Corres en la conversación principal. No escribes código ni haces el papel de o
        Archivos: las rutas que hay que tocar (búscalas tú con un grep; no leas más de lo necesario)
        Listo cuando: scripts/verify.sh <módulos> imprime RESULT: OK
 
+   El primero en entrar (Iris o el desarrollador) crea el worktree si no existe y copia
+   `local.properties`: ver "Parallel work in git worktrees" en `docs/DEVELOPMENT.md`.
+
 4. Lanza a Rita, Vera y Nora según `AGENTS.md`. A cada uno dale el issue, la rama, el commit,
    los archivos cambiados, el `RESULT:` y, si tiene menos de 200 líneas, el diff.
 5. Si alguien pide cambios, devuelve su informe al desarrollador. Máximo 2 rondas en total
    entre Rita, Vera y Nora; después decide el usuario.
 6. Publica con `scripts/publish.sh <issue> <commit aprobado> <tipo> "<qué cambió>" <cuerpo.md>`.
    El cuerpo lleva la línea `RESULT: OK` y `Closes #N` solo si el PR cierra ese issue.
-7. Cada PR corre el check `verify` (`.github/workflows/verify.yml`). Léelo con `gh pr checks`: hasta
-   que pase, el PR no está listo. Si falla, vuelve al desarrollador.
+7. Cada PR corre el check `verify` (`.github/workflows/verify.yml`). Espéralo con
+   `gh pr checks <url> --watch`: hasta que pase, el PR no está listo y el issue sigue en `in-review`.
+   Si falla, vuelve al desarrollador, y Vera revisa la corrección antes de republicar. Si el job no
+   llegó a arrancar (GitHub no asignó runner), reintenta con `gh run rerun <id> --failed`.
 
 ## Etiquetas del issue
 
@@ -57,4 +65,5 @@ Si no puedes lanzar un agente, dilo y para.
 
 Máximo 3 issues, sin módulos en común. `Destination.kt`, `InitKoin.kt`, `App.kt`,
 `SampleData.kt`, `shared/build.gradle.kts`, `libs.versions.toml` y `settings.gradle.kts` los toca un solo issue a la vez.
-Después de cada merge, rebasa los demás y compila sus tests.
+Después de cada merge del usuario, actualiza las demás ramas como dice "Merging a batch" en
+`docs/DEVELOPMENT.md`.

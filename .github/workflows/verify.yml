@@ -26,8 +26,8 @@ jobs:
 
       - uses: actions/setup-java@v6
         with:
-          distribution: temurin
-          java-version: 17
+          distribution: zulu # gradle/gradle-daemon-jvm.properties asks for Azul 21
+          java-version: 21
           cache: gradle
 
       - uses: actions/cache@v6
@@ -40,6 +40,8 @@ jobs:
           TMPDIR: ${{ runner.temp }}
         run: |
           modules=$(git ls-files '*/src/*Test/*.kt' | sed -E 's#/src/.*##' | sort -u)
+          # with no arguments verify.sh only tests domain and data, which would pass for the wrong reason
+          [ -n "$modules" ] || { echo "::error::no modules with tests found"; exit 1; }
           scripts/verify.sh $modules
 
       - name: Show the end of the Gradle log
