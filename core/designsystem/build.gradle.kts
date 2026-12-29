@@ -37,6 +37,12 @@ kotlin {
             // so features consume the font only through the theme tokens (see Font.kt).
             implementation(libs.compose.components.resources)
         }
+        androidMain.dependencies {
+            // Google Maps SDK + Compose bindings for MapPinPicker (#24 / #53).
+            // iOS actual uses system MapKit (no catalog deps). Already in the version catalog.
+            implementation(libs.play.services.maps)
+            implementation(libs.maps.compose)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }

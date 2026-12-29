@@ -80,6 +80,7 @@ class ProviderProfileViewModelTest {
         viewModel.onAction(ProviderProfileAction.PhotoUrlChanged("https://example.com/ana.jpg"))
         viewModel.onAction(ProviderProfileAction.DescriptionChanged("Estilista con 5 años de experiencia"))
         viewModel.onAction(ProviderProfileAction.LocationChanged("Ciudad de Panamá"))
+        viewModel.onAction(ProviderProfileAction.PinConfirmed(-34.6037, -58.3816))
     }
 
     /** Escenario: "Un usuario activa el modo Proveedor". */

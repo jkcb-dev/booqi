@@ -18,6 +18,7 @@ sealed interface ProviderProfileAction {
     data class PhotoUrlChanged(val value: String) : ProviderProfileAction
     data class DescriptionChanged(val value: String) : ProviderProfileAction
     data class LocationChanged(val value: String) : ProviderProfileAction
+    data class PinConfirmed(val latitude: Double, val longitude: Double) : ProviderProfileAction
     data object SaveProfile : ProviderProfileAction
 
     // P3 — pausar/reactivar perfil, reached in-screen once the profile is complete

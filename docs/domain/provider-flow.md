@@ -36,6 +36,8 @@ no-disponibilidad; que el Proveedor responda a una reseña.)*
 | Se completó el perfil | `CompletarPerfilDeProveedor` (ubicación = texto + `GeoPoint?` opcional) | Proveedor | `ProviderProfile` |
 | Se pausó el perfil | `PausarPerfil` | Proveedor | `ProviderProfile` |
 
+Nota (#53): las coordenadas siguen siendo opcionales en el dominio (`null` borra un pin anterior). La pantalla P2 exige un pin confirmado en el mapa y lo guarda con el texto; sin texto de ubicación se muestra el error de campo existente.
+
 ```gherkin
 Escenario: Un usuario activa el modo Proveedor
   Dado que un Usuario tiene una cuenta activa sin perfil de Proveedor
@@ -46,8 +48,10 @@ Escenario: Un usuario activa el modo Proveedor
 Escenario: El Proveedor completa su perfil
   Dado que el Proveedor activó el modo Proveedor pero no ha completado su perfil
   Cuando ingresa nombre, foto, descripción y ubicación
+  Y confirma el punto de su ubicación en el mapa
   Entonces el perfil se marca como completo
   Y queda listo para agregar Servicios
+  Y el perfil guarda el pin confirmado junto con el texto de ubicación
 
 Escenario: El Proveedor intenta completar el perfil sin ubicación
   Dado que el Proveedor está completando su perfil

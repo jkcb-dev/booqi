@@ -1,4 +1,4 @@
-package corp.khin.solutions.booqi.feature.booking.map
+package corp.khin.solutions.booqi.core.designsystem.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
