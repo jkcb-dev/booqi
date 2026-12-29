@@ -76,6 +76,12 @@ class ProviderProfileViewModel(
                     )
                 }
             is ProviderProfileAction.SaveProfile -> saveProfile()
+            else -> onPauseAction(action)
+        }
+    }
+
+    private fun onPauseAction(action: ProviderProfileAction) {
+        when (action) {
             is ProviderProfileAction.ShowPauseSheet -> _state.update { it.copy(isPauseSheetVisible = true) }
             is ProviderProfileAction.DismissPauseSheet -> _state.update {
                 it.copy(
@@ -91,6 +97,7 @@ class ProviderProfileViewModel(
                 _state.update { it.copy(pauseUntil = action.date, pauseRangeError = null) }
             is ProviderProfileAction.ConfirmPause -> confirmPause()
             is ProviderProfileAction.ReactivateProfile -> reactivateProfile()
+            else -> Unit
         }
     }
 
@@ -250,13 +257,13 @@ class ProviderProfileViewModel(
         else -> null
     }
 
-    private fun confirmedPin(state: ProviderProfileUiState): GeoPoint? {
-        val latitude = state.pinLatitude ?: return null
-        val longitude = state.pinLongitude ?: return null
-        return GeoPoint(latitude, longitude)
-    }
-
     private companion object {
         const val LOCATION_REQUIRED = "La ubicación es obligatoria"
     }
+}
+
+private fun confirmedPin(state: ProviderProfileUiState): GeoPoint? {
+    val latitude = state.pinLatitude
+    val longitude = state.pinLongitude
+    return if (latitude != null && longitude != null) GeoPoint(latitude, longitude) else null
 }

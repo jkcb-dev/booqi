@@ -20,7 +20,10 @@ class MapPinPickerTest {
     fun `map pin picker shows the confirm control`() = runComposeUiTest {
         setContent {
             BooqiTheme {
-                MapPinPicker(camera = null, enabled = true, onPinConfirmed = { _, _ -> })
+                MapPinPicker(
+                    params = MapPinPickerParams(camera = null, enabled = true),
+                    onPinConfirmed = { _, _ -> },
+                )
             }
         }
 
@@ -34,8 +37,10 @@ class MapPinPickerTest {
         setContent {
             BooqiTheme {
                 MapPinPicker(
-                    camera = MapPinPosition(-34.6037, -58.3816),
-                    enabled = true,
+                    params = MapPinPickerParams(
+                        camera = MapPinPosition(-34.6037, -58.3816),
+                        enabled = true,
+                    ),
                     onPinConfirmed = { latitude, longitude -> confirmed = latitude to longitude },
                 )
             }
@@ -52,7 +57,10 @@ class MapPinPickerTest {
     fun `confirm is disabled when the picker is not enabled`() = runComposeUiTest {
         setContent {
             BooqiTheme {
-                MapPinPicker(camera = null, enabled = false, onPinConfirmed = { _, _ -> })
+                MapPinPicker(
+                    params = MapPinPickerParams(camera = null, enabled = false),
+                    onPinConfirmed = { _, _ -> },
+                )
             }
         }
 
@@ -64,9 +72,7 @@ class MapPinPickerTest {
         setContent {
             BooqiTheme {
                 MapPinPicker(
-                    camera = null,
-                    enabled = true,
-                    isBusy = true,
+                    params = MapPinPickerParams(camera = null, enabled = true, isBusy = true),
                     onPinConfirmed = { _, _ -> },
                 )
             }
@@ -81,9 +87,11 @@ class MapPinPickerTest {
         setContent {
             BooqiTheme {
                 MapPinPicker(
-                    camera = null,
-                    enabled = true,
-                    statusError = "No pudimos leer la dirección de este punto. Probá de nuevo o buscá por texto.",
+                    params = MapPinPickerParams(
+                        camera = null,
+                        enabled = true,
+                        statusError = "No pudimos leer la dirección de este punto. Probá de nuevo o buscá por texto.",
+                    ),
                     onPinConfirmed = { _, _ -> },
                 )
             }
@@ -100,8 +108,7 @@ class MapPinPickerTest {
         setContent {
             BooqiTheme {
                 MapPinPicker(
-                    camera = null,
-                    enabled = false,
+                    params = MapPinPickerParams(camera = null, enabled = false),
                     onPinConfirmed = { _, _ -> taps += 1 },
                 )
             }

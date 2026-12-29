@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import corp.khin.solutions.booqi.core.designsystem.component.MapPinPicker
+import corp.khin.solutions.booqi.core.designsystem.component.MapPinPickerParams
 import corp.khin.solutions.booqi.core.designsystem.component.MapPinPosition
 import corp.khin.solutions.booqi.core.designsystem.theme.BooqiCornerRadius
 import corp.khin.solutions.booqi.core.designsystem.theme.BooqiSpacing
@@ -63,8 +64,10 @@ internal fun CompleteProfileContent(
             errorMessage = state.locationError,
         )
         MapPinPicker(
-            camera = confirmedCamera(state),
-            enabled = !state.isSaving,
+            params = MapPinPickerParams(
+                camera = confirmedCamera(state),
+                enabled = !state.isSaving,
+            ),
             onPinConfirmed = { latitude, longitude ->
                 onAction(ProviderProfileAction.PinConfirmed(latitude, longitude))
             },
@@ -114,9 +117,9 @@ internal fun ProfileTextField(
 }
 
 private fun confirmedCamera(state: ProviderProfileUiState): MapPinPosition? {
-    val latitude = state.pinLatitude ?: return null
-    val longitude = state.pinLongitude ?: return null
-    return MapPinPosition(latitude, longitude)
+    val latitude = state.pinLatitude
+    val longitude = state.pinLongitude
+    return if (latitude != null && longitude != null) MapPinPosition(latitude, longitude) else null
 }
 
 @Composable

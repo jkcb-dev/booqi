@@ -8,6 +8,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import corp.khin.solutions.booqi.core.designsystem.component.MapPinPicker
+import corp.khin.solutions.booqi.core.designsystem.component.MapPinPickerParams
 import corp.khin.solutions.booqi.core.designsystem.component.MapPinPosition
 import corp.khin.solutions.booqi.domain.model.Address
 import kotlinx.coroutines.launch
@@ -34,10 +35,12 @@ fun AddressMapPicker(
     var resolveError by remember { mutableStateOf<String?>(null) }
 
     MapPinPicker(
-        camera = cameraAddress?.let { MapPinPosition(it.latitude, it.longitude) },
-        enabled = enabled,
-        isBusy = isResolving,
-        statusError = resolveError,
+        params = MapPinPickerParams(
+            camera = cameraAddress?.let { MapPinPosition(it.latitude, it.longitude) },
+            enabled = enabled,
+            isBusy = isResolving,
+            statusError = resolveError,
+        ),
         onPinConfirmed = { latitude, longitude ->
             if (!enabled || isResolving) return@MapPinPicker
             isResolving = true
