@@ -167,7 +167,8 @@ class ProviderProfileViewModelTest {
         val state = viewModel.state.value
         assertEquals(false, state.profile?.isComplete)
         assertNull(state.profile?.coordinates)
-        assertEquals("La ubicación es obligatoria", state.locationError)
+        assertEquals("El punto del mapa es obligatorio", state.pinError)
+        assertNull(state.locationError)
         assertEquals(false, state.isSaving)
     }
 

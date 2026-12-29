@@ -10,7 +10,6 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import corp.khin.solutions.booqi.core.designsystem.theme.BooqiTheme
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 /** Shared map pin + confirm used by C6 and P2. */
 @OptIn(ExperimentalTestApi::class)
@@ -49,8 +48,8 @@ class MapPinPickerTest {
         onNodeWithText("Usar este punto del mapa").performClick()
 
         val pin = checkNotNull(confirmed)
-        assertTrue(pin.first in -90.0..90.0)
-        assertTrue(pin.second in -180.0..180.0)
+        assertEquals(-34.6037, pin.first, absoluteTolerance = PIN_DELTA)
+        assertEquals(-58.3816, pin.second, absoluteTolerance = PIN_DELTA)
     }
 
     @Test
@@ -117,5 +116,9 @@ class MapPinPickerTest {
         onNodeWithText("Usar este punto del mapa").performClick()
 
         assertEquals(0, taps)
+    }
+
+    private companion object {
+        const val PIN_DELTA = 0.0001
     }
 }
