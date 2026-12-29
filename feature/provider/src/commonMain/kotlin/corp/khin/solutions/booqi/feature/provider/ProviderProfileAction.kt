@@ -22,10 +22,11 @@ sealed interface ProviderProfileAction {
     data object SaveProfile : ProviderProfileAction
 
     // P3 — pausar/reactivar perfil, reached in-screen once the profile is complete
-    data object ShowPauseSheet : ProviderProfileAction
-    data object DismissPauseSheet : ProviderProfileAction
-    data class PauseFromChanged(val date: LocalDate) : ProviderProfileAction
-    data class PauseUntilChanged(val date: LocalDate) : ProviderProfileAction
-    data object ConfirmPause : ProviderProfileAction
-    data object ReactivateProfile : ProviderProfileAction
+    sealed interface Pause : ProviderProfileAction
+    data object ShowPauseSheet : Pause
+    data object DismissPauseSheet : Pause
+    data class PauseFromChanged(val date: LocalDate) : Pause
+    data class PauseUntilChanged(val date: LocalDate) : Pause
+    data object ConfirmPause : Pause
+    data object ReactivateProfile : Pause
 }

@@ -36,7 +36,7 @@ no-disponibilidad; que el Proveedor responda a una reseña.)*
 | Se completó el perfil | `CompletarPerfilDeProveedor` (ubicación = texto + `GeoPoint?` opcional) | Proveedor | `ProviderProfile` |
 | Se pausó el perfil | `PausarPerfil` | Proveedor | `ProviderProfile` |
 
-Nota (#53): las coordenadas siguen siendo opcionales en el dominio (`null` borra un pin anterior). La pantalla P2 exige un pin confirmado en el mapa y lo guarda con el texto; sin texto de ubicación se muestra el error de campo existente.
+Nota (#53): las coordenadas siguen siendo opcionales en el dominio (`null` borra un pin anterior). La pantalla P2 exige un pin confirmado en el mapa y lo guarda con el texto; sin texto de ubicación se muestra el error de campo existente. Si hay texto y falta el pin, el error se muestra junto al mapa.
 
 ```gherkin
 Escenario: Un usuario activa el modo Proveedor

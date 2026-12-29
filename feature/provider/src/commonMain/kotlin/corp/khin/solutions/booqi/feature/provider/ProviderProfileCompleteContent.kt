@@ -24,7 +24,8 @@ import corp.khin.solutions.booqi.core.designsystem.theme.LocalBooqiExtendedColor
 /** P2 — "completar perfil": foto, nombre profesional, descripción, ubicación. The
  * ubicación-obligatoria validation (Escenario: "El Proveedor intenta completar el perfil sin
  * ubicación") surfaces as [ProviderProfileUiState.locationError] under the field, not a crash.
- * The map pin + confirm is the shared [MapPinPicker] (same as C6); P2 has no search field. */
+ * The map pin + confirm is the shared [MapPinPicker] (same as C6); P2 has no search field.
+ * A missing confirmed pin surfaces as [ProviderProfileUiState.pinError] next to the map. */
 @Composable
 internal fun CompleteProfileContent(
     state: ProviderProfileUiState,
@@ -67,6 +68,7 @@ internal fun CompleteProfileContent(
             params = MapPinPickerParams(
                 camera = confirmedCamera(state),
                 enabled = !state.isSaving,
+                statusError = state.pinError,
             ),
             onPinConfirmed = { latitude, longitude ->
                 onAction(ProviderProfileAction.PinConfirmed(latitude, longitude))

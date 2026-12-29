@@ -72,18 +72,18 @@ class ProviderProfileViewModel(
                     it.copy(
                         pinLatitude = action.latitude,
                         pinLongitude = action.longitude,
-                        locationError = null,
+                        pinError = null,
                     )
                 }
             is ProviderProfileAction.SaveProfile -> saveProfile()
-            else -> onPauseAction(action)
+            is ProviderProfileAction.Pause -> onPauseAction(action)
         }
     }
 
-    private fun onPauseAction(action: ProviderProfileAction) {
+    private fun onPauseAction(action: ProviderProfileAction.Pause) {
         when (action) {
-            is ProviderProfileAction.ShowPauseSheet -> _state.update { it.copy(isPauseSheetVisible = true) }
-            is ProviderProfileAction.DismissPauseSheet -> _state.update {
+            ProviderProfileAction.ShowPauseSheet -> _state.update { it.copy(isPauseSheetVisible = true) }
+            ProviderProfileAction.DismissPauseSheet -> _state.update {
                 it.copy(
                     isPauseSheetVisible = false,
                     pauseFrom = null,
@@ -95,9 +95,8 @@ class ProviderProfileViewModel(
                 _state.update { it.copy(pauseFrom = action.date, pauseRangeError = null) }
             is ProviderProfileAction.PauseUntilChanged ->
                 _state.update { it.copy(pauseUntil = action.date, pauseRangeError = null) }
-            is ProviderProfileAction.ConfirmPause -> confirmPause()
-            is ProviderProfileAction.ReactivateProfile -> reactivateProfile()
-            else -> Unit
+            ProviderProfileAction.ConfirmPause -> confirmPause()
+            ProviderProfileAction.ReactivateProfile -> reactivateProfile()
         }
     }
 
@@ -155,11 +154,11 @@ class ProviderProfileViewModel(
         // pin on a successful save; missing ubicación text still goes to the use case so the
         // existing "La ubicación es obligatoria" field error is unchanged.
         if (current.locationInput.isNotBlank() && pin == null) {
-            _state.update { it.copy(locationError = LOCATION_REQUIRED) }
+            _state.update { it.copy(locationError = null, pinError = PIN_REQUIRED) }
             return
         }
         viewModelScope.launch {
-            _state.update { it.copy(isSaving = true, locationError = null) }
+            _state.update { it.copy(isSaving = true, locationError = null, pinError = null) }
             when (
                 val result = completarPerfil(
                     profileId = profile.id,
@@ -258,7 +257,7 @@ class ProviderProfileViewModel(
     }
 
     private companion object {
-        const val LOCATION_REQUIRED = "La ubicación es obligatoria"
+        const val PIN_REQUIRED = "El punto del mapa es obligatorio"
     }
 }
 

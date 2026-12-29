@@ -29,6 +29,8 @@ data class ProviderProfileUiState(
     /** Surfaced under the ubicación field — "El Proveedor intenta completar el perfil sin
      * ubicación" must render as a form error, not a crash. */
     val locationError: String? = null,
+    /** Surfaced next to the map when P2 save has location text but no confirmed pin. */
+    val pinError: String? = null,
 
     // P3 — "pausar perfil" date-range action, reached in-screen once the profile is complete.
     val isPauseSheetVisible: Boolean = false,
