@@ -15,6 +15,7 @@ import corp.khin.solutions.booqi.core.designsystem.theme.BooqiSizing
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import platform.CoreLocation.CLLocationCoordinate2DMake
+import platform.Foundation.NSProcessInfo
 import platform.MapKit.MKCoordinateRegionMakeWithDistance
 import platform.MapKit.MKMapView
 
@@ -27,33 +28,38 @@ internal actual fun PlatformMapPinPicker(
     onPinConfirmed: (latitude: Double, longitude: Double) -> Unit,
     modifier: Modifier,
 ) {
+    // UIKitView reads internal LocalInteropContainer, which the real Compose window provides
+    // and runComposeUiTest does not. Kotlin/Native iOS tests run as test.kexe, so keep the
+    // center pin + confirm chrome and report the camera (or the Buenos Aires default).
+    val nativeMap = remember { !isKotlinNativeTestBinary() }
     val mapView = remember {
-        MKMapView().apply {
-            zoomEnabled = true
-            scrollEnabled = true
-            pitchEnabled = false
-            rotateEnabled = false
+        if (!nativeMap) {
+            null
+        } else {
+            MKMapView().apply {
+                zoomEnabled = true
+                scrollEnabled = true
+                pitchEnabled = false
+                rotateEnabled = false
+            }
         }
     }
 
-    LaunchedEffect(camera?.latitude, camera?.longitude) {
-        val lat = camera?.latitude ?: DefaultMapLocation.LATITUDE
-        val lng = camera?.longitude ?: DefaultMapLocation.LONGITUDE
-        val region = MKCoordinateRegionMakeWithDistance(
-            CLLocationCoordinate2DMake(lat, lng),
-            REGION_METERS,
-            REGION_METERS,
-        )
-        mapView.setRegion(region, animated = true)
+    if (mapView != null) {
+        LaunchedEffect(camera?.latitude, camera?.longitude) {
+            mapView.setRegion(cameraRegion(camera), animated = true)
+        }
     }
 
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(BooqiSizing.mapPickerHeight)) {
-            UIKitView(
-                factory = { mapView },
-                modifier = Modifier.fillMaxSize(),
-                update = { /* camera via LaunchedEffect */ },
-            )
+            if (mapView != null) {
+                UIKitView(
+                    factory = { mapView },
+                    modifier = Modifier.fillMaxSize(),
+                    update = { /* camera via LaunchedEffect */ },
+                )
+            }
             MapCenterPin(modifier = Modifier.align(Alignment.Center))
         }
         MapPinConfirmSection(
@@ -62,11 +68,41 @@ internal actual fun PlatformMapPinPicker(
             statusError = confirm.statusError,
             onConfirm = {
                 if (!enabled || confirm.isBusy) return@MapPinConfirmSection
-                val center = mapView.centerCoordinate.useContents { latitude to longitude }
-                onPinConfirmed(center.first, center.second)
+                val pin = confirmedPin(mapView, camera)
+                onPinConfirmed(pin.latitude, pin.longitude)
             },
         )
     }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private fun cameraRegion(camera: MapPinPosition?) = MKCoordinateRegionMakeWithDistance(
+    CLLocationCoordinate2DMake(
+        camera?.latitude ?: DefaultMapLocation.LATITUDE,
+        camera?.longitude ?: DefaultMapLocation.LONGITUDE,
+    ),
+    REGION_METERS,
+    REGION_METERS,
+)
+
+@OptIn(ExperimentalForeignApi::class)
+private fun confirmedPin(mapView: MKMapView?, camera: MapPinPosition?): MapPinPosition {
+    if (mapView != null) {
+        val center = mapView.centerCoordinate.useContents { latitude to longitude }
+        return MapPinPosition(center.first, center.second)
+    }
+    return camera ?: MapPinPosition(DefaultMapLocation.LATITUDE, DefaultMapLocation.LONGITUDE)
+}
+
+/**
+ * True inside the Kotlin/Native iOS test executable (`…/debugTest/test.kexe`). That process
+ * hosts [androidx.compose.ui.test.v2.runComposeUiTest] without a UIKit interop container.
+ */
+private fun isKotlinNativeTestBinary(): Boolean {
+    val executable = NSProcessInfo.processInfo.arguments.firstOrNull() as? String ?: return false
+    return executable.contains("debugTest") ||
+        executable.contains("releaseTest") ||
+        executable.endsWith("test.kexe")
 }
 
 private const val REGION_METERS = 1_200.0
