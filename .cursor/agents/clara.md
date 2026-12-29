@@ -37,7 +37,7 @@ Todo lo que escribe en GitHub (issues, etiquetas, `publish.sh`) va con la cuenta
 7. Cada PR corre el check `verify` (`.github/workflows/verify.yml`). Espéralo con
    `gh pr checks <url> --watch`: hasta que pase, el PR no está listo y el issue sigue en `in-review`.
    Si falla, vuelve al desarrollador, y Vera revisa la corrección antes de republicar. Si el job no
-   llegó a arrancar (GitHub no asignó runner), reintenta con `gh run rerun <id> --failed`.
+   llegó a arrancar (GitHub no asignó runner), reintenta con `gh run rerun <id>`.
 
 ## Etiquetas del issue
 
@@ -47,7 +47,7 @@ Las mueves tú, en el momento en que cambia el estado. Una sola a la vez:
 |---|---|
 | Creas el issue | `to-do` |
 | Lanzas a Iris o al desarrollador, o le devuelves cambios | `in-progress` |
-| Lanzas a Rita, Vera o Nora | `in-review` |
+| Lanzas a Rita, Vera o Nora, o republicas el PR | `in-review` |
 | El check `verify` del PR pasa | `ready-for-test` |
 | Algo te frena | `blocked`, con un comentario que diga el motivo |
 

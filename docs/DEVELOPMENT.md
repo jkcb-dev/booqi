@@ -58,9 +58,11 @@ issue starts there, otherwise the developer); the others reuse it, one at a time
   worktree — harmless (`graphify-out/` is gitignored).
 - **Capacity:** this machine (12 cores, 36 GB) handles ~3 parallel Gradle builds. Kotlin/Native
   (iOS) compiles are the heaviest — run the iOS test tasks once, at the end of a ticket.
-- **Merging a batch:** the user merges, one PR at a time. After each merge, Clara rebases every
-  remaining branch on `origin/main`, reruns `scripts/verify.sh` and republishes with
-  `scripts/publish.sh`, passing the rebased commit; never push by hand. The next merge waits for that.
+- **Merging a batch:** the user merges, one PR at a time. After each merge, Clara rebases the branch
+  of every remaining open PR on `origin/main`, reruns `scripts/verify.sh <module dirs>` (with none it
+  only tests `domain` and `data`) and republishes with `scripts/publish.sh`, passing the rebased
+  commit; never push by hand. The next merge waits for that. A branch without a PR is only rebased:
+  publishing it needs the usual approvals.
   - No conflicts, or only registration lines (keep both sides): republish once it prints `RESULT: OK`.
   - Any other conflict or code fix: the developer resolves it and Vera reviews the new commit first.
 - **A clean textual rebase is not enough — compile the test sources too.** Parallel tickets break
