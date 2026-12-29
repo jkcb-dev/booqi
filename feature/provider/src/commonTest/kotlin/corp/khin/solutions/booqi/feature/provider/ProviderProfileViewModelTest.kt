@@ -5,6 +5,7 @@ package corp.khin.solutions.booqi.feature.provider
 import corp.khin.solutions.booqi.core.common.DomainError
 import corp.khin.solutions.booqi.core.common.DomainResult
 import corp.khin.solutions.booqi.domain.model.DateRange
+import corp.khin.solutions.booqi.domain.model.GeoPoint
 import corp.khin.solutions.booqi.domain.model.ProviderProfile
 import corp.khin.solutions.booqi.domain.usecase.ActivarModoProveedorUseCase
 import corp.khin.solutions.booqi.domain.usecase.CompletarPerfilDeProveedorUseCase
@@ -80,6 +81,7 @@ class ProviderProfileViewModelTest {
         viewModel.onAction(ProviderProfileAction.PhotoUrlChanged("https://example.com/ana.jpg"))
         viewModel.onAction(ProviderProfileAction.DescriptionChanged("Estilista con 5 años de experiencia"))
         viewModel.onAction(ProviderProfileAction.LocationChanged("Ciudad de Panamá"))
+        viewModel.onAction(ProviderProfileAction.PinConfirmed(-34.6037, -58.3816))
     }
 
     /** Escenario: "Un usuario activa el modo Proveedor". */
@@ -112,7 +114,81 @@ class ProviderProfileViewModelTest {
         assertTrue(profile != null)
         assertEquals(true, profile.isComplete)
         assertEquals("Ana Pérez", profile.name)
+        assertEquals(GeoPoint(-34.6037, -58.3816), profile.coordinates)
         assertNull(viewModel.state.value.locationError)
+    }
+
+    /** P2 (#53): confirming the map point stores the pin in form state. */
+    @Test
+    fun `confirming the map pin stores the latitude and longitude in state`() = runTest(testDispatcher) {
+        val viewModel = newViewModel()
+        viewModel.onAction(ProviderProfileAction.ActivateProviderMode)
+        advanceUntilIdle()
+
+        viewModel.onAction(ProviderProfileAction.PinConfirmed(-34.6037, -58.3816))
+
+        assertEquals(-34.6037, viewModel.state.value.pinLatitude)
+        assertEquals(-58.3816, viewModel.state.value.pinLongitude)
+        assertNull(viewModel.state.value.locationError)
+    }
+
+    /** Escenario: "El Proveedor completa su perfil" — the confirmed pin is saved with the text. */
+    @Test
+    fun `saving with a confirmed pin stores the GeoPoint with the location text`() = runTest(testDispatcher) {
+        val viewModel = newViewModel()
+        viewModel.onAction(ProviderProfileAction.ActivateProviderMode)
+        advanceUntilIdle()
+        completeProfileFields(viewModel)
+
+        val event = performAndAwaitEvent(viewModel, ProviderProfileAction.SaveProfile)
+
+        assertEquals(ProviderProfileEvent.ProfileSaved, event)
+        val profile = viewModel.state.value.profile
+        assertTrue(profile != null)
+        assertEquals("Ciudad de Panamá", profile.location)
+        assertEquals(GeoPoint(-34.6037, -58.3816), profile.coordinates)
+        assertEquals(true, profile.isComplete)
+    }
+
+    /** P2 (#53): the form does not save without a confirmed pin. */
+    @Test
+    fun `saving without a confirmed pin is blocked and the profile stays incomplete`() = runTest(testDispatcher) {
+        val viewModel = newViewModel()
+        viewModel.onAction(ProviderProfileAction.ActivateProviderMode)
+        advanceUntilIdle()
+        viewModel.onAction(ProviderProfileAction.NameChanged("Ana Pérez"))
+        viewModel.onAction(ProviderProfileAction.PhotoUrlChanged("https://example.com/ana.jpg"))
+        viewModel.onAction(ProviderProfileAction.DescriptionChanged("Estilista con 5 años de experiencia"))
+        viewModel.onAction(ProviderProfileAction.LocationChanged("Ciudad de Panamá"))
+
+        viewModel.onAction(ProviderProfileAction.SaveProfile)
+        advanceUntilIdle()
+
+        val state = viewModel.state.value
+        assertEquals(false, state.profile?.isComplete)
+        assertNull(state.profile?.coordinates)
+        assertEquals("El punto del mapa es obligatorio", state.pinError)
+        assertNull(state.locationError)
+        assertEquals(false, state.isSaving)
+    }
+
+    /** Escenario: "El Proveedor intenta completar el perfil sin ubicación" — still a field error. */
+    @Test
+    fun `saving without ubicacion text still surfaces the location field error`() = runTest(testDispatcher) {
+        val viewModel = newViewModel()
+        viewModel.onAction(ProviderProfileAction.ActivateProviderMode)
+        advanceUntilIdle()
+        viewModel.onAction(ProviderProfileAction.NameChanged("Ana Pérez"))
+        viewModel.onAction(ProviderProfileAction.DescriptionChanged("Estilista"))
+        viewModel.onAction(ProviderProfileAction.PinConfirmed(-34.6037, -58.3816))
+
+        viewModel.onAction(ProviderProfileAction.SaveProfile)
+        advanceUntilIdle()
+
+        val state = viewModel.state.value
+        assertEquals(false, state.profile?.isComplete)
+        assertEquals("La ubicación es obligatoria", state.locationError)
+        assertNull(state.profile?.location)
     }
 
     /** Escenario: "El Proveedor intenta completar el perfil sin ubicación". */

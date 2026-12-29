@@ -22,10 +22,15 @@ data class ProviderProfileUiState(
     val photoUrlInput: String = "",
     val descriptionInput: String = "",
     val locationInput: String = "",
+    /** Confirmed map pin for P2 (#53). Null until the Provider confirms a point on the map. */
+    val pinLatitude: Double? = null,
+    val pinLongitude: Double? = null,
     val isSaving: Boolean = false,
     /** Surfaced under the ubicación field — "El Proveedor intenta completar el perfil sin
      * ubicación" must render as a form error, not a crash. */
     val locationError: String? = null,
+    /** Surfaced next to the map when P2 save has location text but no confirmed pin. */
+    val pinError: String? = null,
 
     // P3 — "pausar perfil" date-range action, reached in-screen once the profile is complete.
     val isPauseSheetVisible: Boolean = false,

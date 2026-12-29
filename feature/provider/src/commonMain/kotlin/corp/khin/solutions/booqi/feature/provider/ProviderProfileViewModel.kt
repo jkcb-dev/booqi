@@ -6,6 +6,7 @@ import corp.khin.solutions.booqi.core.common.DomainError
 import corp.khin.solutions.booqi.core.common.DomainResult
 import corp.khin.solutions.booqi.core.common.flatMap
 import corp.khin.solutions.booqi.domain.model.DateRange
+import corp.khin.solutions.booqi.domain.model.GeoPoint
 import corp.khin.solutions.booqi.domain.model.ProviderLocation
 import corp.khin.solutions.booqi.domain.model.ProviderProfile
 import corp.khin.solutions.booqi.domain.usecase.ActivarModoProveedorUseCase
@@ -66,9 +67,23 @@ class ProviderProfileViewModel(
                 _state.update { it.copy(descriptionInput = action.value) }
             is ProviderProfileAction.LocationChanged ->
                 _state.update { it.copy(locationInput = action.value, locationError = null) }
+            is ProviderProfileAction.PinConfirmed ->
+                _state.update {
+                    it.copy(
+                        pinLatitude = action.latitude,
+                        pinLongitude = action.longitude,
+                        pinError = null,
+                    )
+                }
             is ProviderProfileAction.SaveProfile -> saveProfile()
-            is ProviderProfileAction.ShowPauseSheet -> _state.update { it.copy(isPauseSheetVisible = true) }
-            is ProviderProfileAction.DismissPauseSheet -> _state.update {
+            is ProviderProfileAction.Pause -> onPauseAction(action)
+        }
+    }
+
+    private fun onPauseAction(action: ProviderProfileAction.Pause) {
+        when (action) {
+            ProviderProfileAction.ShowPauseSheet -> _state.update { it.copy(isPauseSheetVisible = true) }
+            ProviderProfileAction.DismissPauseSheet -> _state.update {
                 it.copy(
                     isPauseSheetVisible = false,
                     pauseFrom = null,
@@ -80,8 +95,8 @@ class ProviderProfileViewModel(
                 _state.update { it.copy(pauseFrom = action.date, pauseRangeError = null) }
             is ProviderProfileAction.PauseUntilChanged ->
                 _state.update { it.copy(pauseUntil = action.date, pauseRangeError = null) }
-            is ProviderProfileAction.ConfirmPause -> confirmPause()
-            is ProviderProfileAction.ReactivateProfile -> reactivateProfile()
+            ProviderProfileAction.ConfirmPause -> confirmPause()
+            ProviderProfileAction.ReactivateProfile -> reactivateProfile()
         }
     }
 
@@ -107,6 +122,8 @@ class ProviderProfileViewModel(
         photoUrlInput = profile.photoUrl.orEmpty(),
         descriptionInput = profile.description.orEmpty(),
         locationInput = profile.location.orEmpty(),
+        pinLatitude = profile.coordinates?.latitude,
+        pinLongitude = profile.coordinates?.longitude,
     )
 
     /** Escenario: "Un usuario activa el modo Proveedor" — for a signed-in User with a verified
@@ -131,16 +148,24 @@ class ProviderProfileViewModel(
      * .locationError] on the form, never as a crash or a generic error event. */
     private fun saveProfile() {
         val profile = _state.value.profile ?: return
+        val current = _state.value
+        val pin = confirmedPin(current)
+        // Domain still accepts a null pin (null clears an old one). P2 UI requires a confirmed
+        // pin on a successful save; missing ubicación text still goes to the use case so the
+        // existing "La ubicación es obligatoria" field error is unchanged.
+        if (current.locationInput.isNotBlank() && pin == null) {
+            _state.update { it.copy(locationError = null, pinError = PIN_REQUIRED) }
+            return
+        }
         viewModelScope.launch {
-            _state.update { it.copy(isSaving = true, locationError = null) }
-            val current = _state.value
+            _state.update { it.copy(isSaving = true, locationError = null, pinError = null) }
             when (
                 val result = completarPerfil(
                     profileId = profile.id,
                     name = current.nameInput,
                     photoUrl = current.photoUrlInput,
                     description = current.descriptionInput,
-                    location = ProviderLocation(current.locationInput),
+                    location = ProviderLocation(current.locationInput, pin),
                 )
             ) {
                 is DomainResult.Success -> {
@@ -230,4 +255,14 @@ class ProviderProfileViewModel(
         from > until -> "La fecha de inicio debe ser anterior a la de fin"
         else -> null
     }
+
+    private companion object {
+        const val PIN_REQUIRED = "El punto del mapa es obligatorio"
+    }
+}
+
+private fun confirmedPin(state: ProviderProfileUiState): GeoPoint? {
+    val latitude = state.pinLatitude
+    val longitude = state.pinLongitude
+    return if (latitude != null && longitude != null) GeoPoint(latitude, longitude) else null
 }

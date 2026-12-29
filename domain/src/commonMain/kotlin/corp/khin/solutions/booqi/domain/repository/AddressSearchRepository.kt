@@ -6,7 +6,7 @@ import corp.khin.solutions.booqi.domain.model.Address
 /**
  * Address lookup by free text ("busca su dirección en Google Maps", docs/domain/customer-flow.md
  * § Grupo 2). Every candidate carries its map position, so it can be saved as is. The map-pin path
- * is #24 (`AddressMapPicker` + platform reverse geocode); this port is still the TEMPORARY
+ * is #24 (`MapPinPicker` + platform reverse geocode in `feature:booking`); this port is still the TEMPORARY
  * in-memory demo list until Google Places (or equivalent) replaces it in `data`.
  */
 interface AddressSearchRepository {

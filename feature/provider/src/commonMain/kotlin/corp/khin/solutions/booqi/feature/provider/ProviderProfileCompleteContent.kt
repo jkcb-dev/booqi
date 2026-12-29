@@ -14,13 +14,18 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import corp.khin.solutions.booqi.core.designsystem.component.MapPinPicker
+import corp.khin.solutions.booqi.core.designsystem.component.MapPinPickerParams
+import corp.khin.solutions.booqi.core.designsystem.component.MapPinPosition
 import corp.khin.solutions.booqi.core.designsystem.theme.BooqiCornerRadius
 import corp.khin.solutions.booqi.core.designsystem.theme.BooqiSpacing
 import corp.khin.solutions.booqi.core.designsystem.theme.LocalBooqiExtendedColors
 
 /** P2 — "completar perfil": foto, nombre profesional, descripción, ubicación. The
  * ubicación-obligatoria validation (Escenario: "El Proveedor intenta completar el perfil sin
- * ubicación") surfaces as [ProviderProfileUiState.locationError] under the field, not a crash. */
+ * ubicación") surfaces as [ProviderProfileUiState.locationError] under the field, not a crash.
+ * The map pin + confirm is the shared [MapPinPicker] (same as C6); P2 has no search field.
+ * A missing confirmed pin surfaces as [ProviderProfileUiState.pinError] next to the map. */
 @Composable
 internal fun CompleteProfileContent(
     state: ProviderProfileUiState,
@@ -58,6 +63,17 @@ internal fun CompleteProfileContent(
             onValueChange = { onAction(ProviderProfileAction.LocationChanged(it)) },
             label = "Ubicación",
             errorMessage = state.locationError,
+        )
+        MapPinPicker(
+            params = MapPinPickerParams(
+                camera = confirmedCamera(state),
+                enabled = !state.isSaving,
+                statusError = state.pinError,
+            ),
+            onPinConfirmed = { latitude, longitude ->
+                onAction(ProviderProfileAction.PinConfirmed(latitude, longitude))
+            },
+            modifier = Modifier.fillMaxWidth(),
         )
 
         SaveProfileButton(
@@ -100,6 +116,12 @@ internal fun ProfileTextField(
         singleLine = minLines <= 1,
         minLines = minLines,
     )
+}
+
+private fun confirmedCamera(state: ProviderProfileUiState): MapPinPosition? {
+    val latitude = state.pinLatitude
+    val longitude = state.pinLongitude
+    return if (latitude != null && longitude != null) MapPinPosition(latitude, longitude) else null
 }
 
 @Composable
