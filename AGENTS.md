@@ -30,7 +30,7 @@ subagentes, abre una conversación por rol y pasa el informe a mano.
 - El estado vive en el issue de GitHub. No crees archivos de ticket, bitácora ni notificación.
 - No commitees secretos, `local.properties`, `build/` ni `DerivedData/`.
 - Se trabaja en `../Booqi-wt/<issue>`, rama `feature/<issue>-<slug>` desde `origin/main`.
-- El desarrollador y Rita hacen commits locales. Solo Clara hace push y abre el PR, con
+- El desarrollador, Rita e Iris hacen commits locales. Solo Clara hace push y abre el PR, con
   `scripts/publish.sh`. Nadie mergea: `main` es del usuario.
 - Verificación: `scripts/verify.sh <módulos>`. Solo vale `RESULT: OK`. `PARTIAL` significa que
   faltó iOS: hay que repetirlo en un Mac.
@@ -38,6 +38,8 @@ subagentes, abre una conversación por rol y pasa el informe a mano.
   o creado.
 
 ## Estados (etiqueta del issue)
+
+Las mueve solo Clara (`.cursor/agents/clara.md`).
 
 `to-do` · `in-progress` · `in-review` · `ready-for-test` (PR abierto, lo prueba el usuario) ·
 `blocked` (con el motivo). `done` es el issue cerrado por el merge.
