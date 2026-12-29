@@ -1,7 +1,6 @@
 package corp.khin.solutions.booqi.feature.booking
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -61,7 +60,8 @@ class AddressContentTest {
 
         onNodeWithText("No pudimos cargar tu dirección").assertIsDisplayed()
         onNodeWithText("Reintentar").performClick()
-        assertEquals(listOf(AddressAction.Retry), actions)
+        val expectedRetry: List<AddressAction> = listOf(AddressAction.Retry)
+        assertEquals(expectedRetry, actions)
     }
 
     @Test
@@ -109,7 +109,8 @@ class AddressContentTest {
 
         onNodeWithText("Guardar dirección").assertIsEnabled()
         onNodeWithText("Guardar dirección").performClick()
-        assertEquals(listOf(AddressAction.SaveClicked), actions)
+        val expectedSave: List<AddressAction> = listOf(AddressAction.SaveClicked)
+        assertEquals(expectedSave, actions)
     }
 
     @Test

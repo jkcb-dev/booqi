@@ -101,7 +101,8 @@ class CompleteProfileContentTest {
 
         onNodeWithText("Guardar perfil").performClick()
 
-        assertEquals(listOf(ProviderProfileAction.SaveProfile), actions)
+        val expectedSave: List<ProviderProfileAction> = listOf(ProviderProfileAction.SaveProfile)
+        assertEquals(expectedSave, actions)
     }
 
     @Test
