@@ -25,7 +25,7 @@ Then read only the files the graph pointed you to.
 
 ## Ticket flow and dependencies
 
-- One branch per issue (`feature/<issue>-<slug>`), PR into `main`, never merge your own PR.
+- One branch per issue (`feature/<issue>-<slug>`), PR into `main`. Agents never merge: `main` is the user's.
 - **Dependency state — check, don't assume.** Before branching, run `gh pr list` and
   `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, wait for that
   merge: every branch starts from `origin/main` and `publish.sh` only opens PRs against `main`. If it
@@ -58,9 +58,11 @@ issue starts there, otherwise the developer); the others reuse it, one at a time
   worktree — harmless (`graphify-out/` is gitignored).
 - **Capacity:** this machine (12 cores, 36 GB) handles ~3 parallel Gradle builds. Kotlin/Native
   (iOS) compiles are the heaviest — run the iOS test tasks once, at the end of a ticket.
-- **Merging a batch:** merge one PR at a time. After each merge, rebase every remaining PR on
-  `origin/main` (`git rebase origin/main`; registration-line conflicts → keep both sides), rerun its
-  build + tests, and push with `--force-with-lease`. Only then merge the next one.
+- **Merging a batch:** the user merges, one PR at a time. After each merge, Clara rebases every
+  remaining branch on `origin/main`, reruns `scripts/verify.sh` and republishes with
+  `scripts/publish.sh`, passing the rebased commit; never push by hand. The next merge waits for that.
+  - No conflicts, or only registration lines (keep both sides): republish once it prints `RESULT: OK`.
+  - Any other conflict or code fix: the developer resolves it and Vera reviews the new commit first.
 - **A clean textual rebase is not enough — compile the test sources too.** Parallel tickets break
   each other *semantically*: when one adds a method to a repository interface (e.g. #22's
   `saveAddress`, then on the since-split `UserRepository`), the hand-written test fakes another ticket wrote against the old
