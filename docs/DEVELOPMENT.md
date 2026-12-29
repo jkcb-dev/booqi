@@ -72,8 +72,10 @@ issue starts there, otherwise the developer); the others reuse it, one at a time
 
 **One line:** `scripts/verify.sh <module dirs...>` (e.g. `scripts/verify.sh domain data feature/booking`)
 builds Android + iOS, runs detekt, reruns each module's host and iOS tests from clean results,
-prints real counts and red flags, and ends with `RESULT: OK` / `RESULT: FAILED` (non-zero exit).
-A ticket is verified only when it prints `RESULT: OK`. The table below is what it covers.
+prints real counts and red flags, and ends with `RESULT: OK` / `RESULT: PARTIAL` (no Xcode) / `RESULT: FAILED` (the last two exit non-zero).
+A ticket is verified only when it prints `RESULT: OK`.
+GitHub Actions runs it on every PR to `main` and on `main` itself, over every module with tests
+(`.github/workflows/verify.yml`). The table below is what it covers.
 
 | Change | Minimum |
 |---|---|

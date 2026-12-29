@@ -1,0 +1,47 @@
+name: verify
+
+# Runs the same script the agents run, so "RESULT: OK" no longer depends on anyone's word.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: macos-26 # iOS is built and tested too; without Xcode the script ends in PARTIAL and fails
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # verify.sh compares against the merge base with origin/main
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: scripts/verify.sh on every module with tests
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          modules=$(git ls-files '*/src/*Test/*.kt' | sed -E 's#/src/.*##' | sort -u)
+          scripts/verify.sh $modules
+
+      - name: Show the end of the Gradle log
+        if: failure()
+        run: tail -n 150 "$RUNNER_TEMP"/verify-gradle.*

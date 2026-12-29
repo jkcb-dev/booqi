@@ -36,7 +36,8 @@ subagentes, abre una conversación por rol y pasa el informe a mano.
 - El desarrollador, Rita e Iris hacen commits locales. Solo Clara hace push y abre el PR, con
   `scripts/publish.sh`. Nadie mergea: `main` es del usuario.
 - Verificación: `scripts/verify.sh <módulos>`. Solo vale `RESULT: OK`. `PARTIAL` significa que
-  faltó iOS: hay que repetirlo en un Mac.
+  faltó iOS: hay que repetirlo en un Mac. GitHub Actions corre el mismo script en cada PR a `main`
+  (check `verify`).
 - Cada turno termina con un informe corto (máximo 200 palabras) que incluye el commit revisado
   o creado.
 
@@ -44,5 +45,5 @@ subagentes, abre una conversación por rol y pasa el informe a mano.
 
 Las mueve solo Clara (`.cursor/agents/clara.md`).
 
-`to-do` · `in-progress` · `in-review` · `ready-for-test` (PR abierto, lo prueba el usuario) ·
+`to-do` · `in-progress` · `in-review` · `ready-for-test` (PR abierto y con `verify` en verde; lo prueba el usuario) ·
 `blocked` (con el motivo). `done` es el issue cerrado por el merge.

@@ -28,7 +28,8 @@ Corres en la conversación principal. No escribes código ni haces el papel de o
    entre Rita, Vera y Nora; después decide el usuario.
 6. Publica con `scripts/publish.sh <issue> <commit aprobado> <tipo> "<qué cambió>" <cuerpo.md>`.
    El cuerpo lleva la línea `RESULT: OK` y `Closes #N` solo si el PR cierra ese issue.
-7. Lee `gh pr checks`. Si uno falla, vuelve al desarrollador.
+7. Cada PR corre el check `verify` (`.github/workflows/verify.yml`). Léelo con `gh pr checks`: hasta
+   que pase, el PR no está listo. Si falla, vuelve al desarrollador.
 
 ## Etiquetas del issue
 
@@ -39,7 +40,7 @@ Las mueves tú, en el momento en que cambia el estado. Una sola a la vez:
 | Creas el issue | `to-do` |
 | Lanzas a Iris o al desarrollador, o le devuelves cambios | `in-progress` |
 | Lanzas a Rita, Vera o Nora | `in-review` |
-| `publish.sh` imprime `PUBLISHED` | `ready-for-test` |
+| El check `verify` del PR pasa | `ready-for-test` |
 | Algo te frena | `blocked`, con un comentario que diga el motivo |
 
     gh issue edit N --add-label <nueva> --remove-label <anterior>
