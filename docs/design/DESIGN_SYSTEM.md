@@ -111,7 +111,7 @@ Complete, self-sufficient UI sections combining molecules/atoms.
 | `TimeSlotGrid` | grid of time slot cells, unavailable ones struck through |
 | `ReasonPicker` | list of reason options + confirm button (interactive, Provider-side reject) |
 | `RatingDisplay` | rating summary + histogram + individual reviews |
-| `AddressPicker` | search field + map + confirm button |
+| `AddressPicker` | search field + map + confirm button. The native map pin picker is the map with a pin + confirm; C6 uses the full organism, P2 (#53) uses that map pin + confirm to capture the location `GeoPoint`. |
 | `EmptyState` | 4 confirmed variants: sin servicios, sin solicitudes, sin reservas, sin resultados |
 | `BottomNavigation` | 2 variants: Cliente (Inicio/Buscar/Reservas/Perfil), Proveedor (Inicio/Solicitudes/Servicios/Perfil). Built in `core:designsystem` (#58) as text tabs (no icon set yet); the app shows only the tabs whose screen exists, see `docs/ARCHITECTURE.md` § Navigation shell |
 
@@ -144,10 +144,11 @@ imports), so it moves up to `core:designsystem`.
 | Organism | `ProviderCard` | `feature:browse` | Browse-results-only (C2) |
 | Organism | `WeeklyScheduleEditor`, `DateBlockingCalendar` | `feature:provider` | Provider-schedule-only (P6/P7) |
 | Organism | `TimeSlotGrid` | `feature:booking` | Customer slot selection only (C5) |
-| Organism | `AddressPicker` | `feature:booking` | Customer address only (C6) — see issues #23/#24 |
+| Organism | `AddressPicker` | `core:designsystem` | Native map pin picker (map with a pin + confirm) used by `feature:booking` (C6, #23/#24) and `feature:provider` (P2, #53). A second feature needs it, so it moves up from `feature:booking`. |
 
 If a future ticket needs one of the `feature:*`-owned organisms from a second feature module,
-that's the trigger to promote it into `core:designsystem` — don't duplicate it.
+that's the trigger to promote it into `core:designsystem` — don't duplicate it. #53 is that
+trigger for the native map pin picker / `AddressPicker`.
 
 ## Known gaps
 
