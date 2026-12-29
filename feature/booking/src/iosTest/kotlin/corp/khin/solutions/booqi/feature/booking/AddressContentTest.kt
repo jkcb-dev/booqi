@@ -1,9 +1,11 @@
 package corp.khin.solutions.booqi.feature.booking
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -43,7 +45,10 @@ class AddressContentTest {
         }
 
         onNodeWithText("Inicia sesión").assertIsDisplayed()
-        onNodeWithText("Volver").assertIsDisplayed()
+        val volver = onAllNodesWithText("Volver")
+        volver.assertCountEquals(2)
+        volver[0].assertIsDisplayed()
+        volver[1].assertIsDisplayed()
     }
 
     @Test
