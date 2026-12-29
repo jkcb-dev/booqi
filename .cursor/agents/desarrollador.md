@@ -61,7 +61,9 @@ caso de uso, comprueba si ya existe y amplíalo.
 ## Al terminar
 
 Mantén en verde los tests que ya existen (los nuevos los escribe Rita). Si cambió un
-comportamiento, actualiza su escenario en `docs/domain/`. Ejecuta `scripts/verify.sh`, haz un
+comportamiento, actualiza su escenario en `docs/domain/`. Si ves que `docs/DOMAIN.md` o
+`docs/ARCHITECTURE.md` están incompletos o desactualizados, corrígelos en el mismo commit y dilo.
+Una contradicción con el pedido no se corrige sola: se consulta. Ejecuta `scripts/verify.sh`, haz un
 commit local y entrega:
 
     Commit: <sha> · RESULT: ...

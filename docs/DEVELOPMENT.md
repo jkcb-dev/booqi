@@ -27,18 +27,12 @@ Then read only the files the graph pointed you to.
 
 - One branch per issue (`feature/<issue>-<slug>`), PR into `main`, never merge your own PR.
 - **Dependency state — check, don't assume.** Before branching, run `gh pr list` and
-  `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, branch from
-  that PR's branch and open the PR with that branch as base (say so, and note "retarget to `main`
-  once the base merges"). If it only needs an ID/String reference (e.g. `Service.providerId`), it
-  has no compile-time dependency: branch from `main`.
-- **`Closes #N` only fires when the PR merges into `main`.** A stacked PR (base ≠ `main`) won't
-  close its issue; close it by hand once the work is on `main`.
-- **Prefer not stacking at all** — wait for the base PR to merge, or put a small follow-up (like an
-  wiring commit) on the *same* PR. Stacking bit us twice: (1) if the base PR is
-  squash-merged first, merging the stacked PR sends it into the dead base branch and it never
-  reaches `main` (#45 → re-done as #46) — **retarget a stacked PR to `main` before merging it**;
-  (2) merging two dependent PRs in the wrong order broke `main` (#47 before #48 → hotfix #49) —
-  merge in dependency order.
+  `git log origin/main`. If the ticket needs *compile-time* types from an unmerged PR, wait for that
+  merge: every branch starts from `origin/main` and `publish.sh` only opens PRs against `main`. If it
+  only needs an ID/String reference (e.g. `Service.providerId`), there is no compile-time dependency.
+- **Don't stack PRs.** It bit us twice: a stacked PR merged into a dead base branch and never reached
+  `main` (#45, re-done as #46), and two dependent PRs merged in the wrong order broke `main` (#47
+  before #48, hotfix #49).
 - **Close keywords are greedy.** Any `Closes/Fixes #N` in a PR body closes `#N`, even in a sentence
   like "doesn't close #50" — write epic references without a close keyword (#57 closed epic #50).
 - Wiring goes in the same PR as the screen unless another issue is using the shared files
@@ -48,7 +42,8 @@ Then read only the files the graph pointed you to.
 ## Parallel work in git worktrees
 
 Several tickets can run at once, **one agent per git worktree** — never two agents in the same
-checkout (they switch branches under each other). The developer creates it; reviewers reuse it, one at a time. By hand:
+checkout (they switch branches under each other). The first role that needs it creates it (Iris if the
+issue starts there, otherwise the developer); the others reuse it, one at a time. By hand:
 `git worktree add ../Booqi-wt/<issue> -b feature/<issue>-<slug> origin/main`.
 
 - **Pick a batch that doesn't touch the same files.** Fine: append-only registration lines

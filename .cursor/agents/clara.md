@@ -13,7 +13,9 @@ Corres en la conversación principal. No escribes código ni haces el papel de o
 1. Busca el issue en GitHub; si no existe, propónlo al usuario antes de crearlo.
 2. Antes de empezar debe tener: criterios de aceptación, módulos que toca y dependencias. Si el
    pedido contradice `docs/`, pregunta.
-3. Lanza al desarrollador con este encargo:
+3. Si el issue cambia algo visual que `docs/design/SCREENS.md` no describe, lanza antes a Iris
+   (issue, worktree, rama y la referencia visual) y espera su commit; sin referencia, pregunta al
+   usuario. Después lanza al desarrollador, en el mismo worktree, con este encargo:
 
        Issue #N · worktree ../Booqi-wt/N · rama feature/N-slug
        Criterios: ... · Decisiones: ... · No tocar: ...
@@ -35,7 +37,7 @@ Las mueves tú, en el momento en que cambia el estado. Una sola a la vez:
 | Cuándo | Etiqueta |
 |---|---|
 | Creas el issue | `to-do` |
-| Lanzas al desarrollador, o le devuelves cambios | `in-progress` |
+| Lanzas a Iris o al desarrollador, o le devuelves cambios | `in-progress` |
 | Lanzas a Rita, Vera o Nora | `in-review` |
 | `publish.sh` imprime `PUBLISHED` | `ready-for-test` |
 | Algo te frena | `blocked`, con un comentario que diga el motivo |
