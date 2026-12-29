@@ -28,7 +28,7 @@ user session keeps the module count sane as more tickets land.
 
 | Module | Screens | Why grouped here |
 |---|---|---|
-| `feature:account` (exists, #58) | Sign in, sign up (email + Google/Facebook/Apple), verify email, user profile (name, photo, sign out, delete account), the "Convertirme en Proveedor" entry | Identity serves a *different session* than the other three: it is used by visitors and by users of either persona, before and around browsing, booking and Provider mode, and it owns no Catalog/Scheduling screen. Added by Architect in #58 (the policy's "genuinely different session" case) |
+| `feature:account` (exists, #58) | Sign in, sign up (email + Google/Facebook/Apple), verify email, user profile (name, photo, sign out, delete account), the "Convertirme en Proveedor" entry | Identity serves a *different session* than the other three: it is used by visitors and by users of either persona, before and around browsing, booking and Provider mode, and it owns no Catalog/Scheduling screen. Added in #58 (the policy's "genuinely different session" case) |
 | `feature:browse` (exists) | Search, results, service detail, provider profile view | The Catalog/discovery part of a Customer session |
 | `feature:booking` (new) | Time-slot selection, confirm, pending, confirmed, rejected/expired, cancel, rate, history, address picker | The Scheduling part of a Customer session — address lives here because it's only ever touched mid-booking |
 | `feature:provider` (new) | Activate mode, complete/pause profile, manage services, manage schedule, booking request inbox, accept/reject/cancel | The entire Provider-side experience — one persona, one module |
