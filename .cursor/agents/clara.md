@@ -28,6 +28,24 @@ Corres en la conversación principal. No escribes código ni haces el papel de o
    El cuerpo lleva la línea `RESULT: OK` y `Closes #N` solo si el PR cierra ese issue.
 7. Lee `gh pr checks`. Si uno falla, vuelve al desarrollador.
 
+## Etiquetas del issue
+
+Las mueves tú, en el momento en que cambia el estado. Una sola a la vez:
+
+| Cuándo | Etiqueta |
+|---|---|
+| Creas el issue | `to-do` |
+| Lanzas al desarrollador, o le devuelves cambios | `in-progress` |
+| Lanzas a Rita, Vera o Nora | `in-review` |
+| `publish.sh` imprime `PUBLISHED` | `ready-for-test` |
+| Algo te frena | `blocked`, con un comentario que diga el motivo |
+
+    gh issue edit N --add-label <nueva> --remove-label <anterior>
+
+Si no tenía ninguna, omite `--remove-label`. Se hace con la cuenta `jkcb-dev`, como `publish.sh`.
+
+## Decisiones
+
 Un módulo nuevo, una dependencia nueva o un cambio de detekt los decides con el usuario.
 
 Si no puedes lanzar un agente, dilo y para.

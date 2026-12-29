@@ -1,23 +1,12 @@
-> Histórico. El trabajo se sigue en GitHub Issues.
+> Histórico: no se actualiza. El trabajo se sigue en GitHub Issues y las reglas están en `AGENTS.md`.
 
 # Booqi Backlog (historical)
 
-**Ordenado en la mesa** (`workspace/backlog/INDEX.md`) el 2026-12-03. Este archivo
-queda como registro de cómo se escribió el andamiaje. Los tickets vivos están
-en `workspace/backlog/tickets/`. El código manda cuando una casilla de abajo
-quedó sin marcar y el trabajo ya está en el repo.
+Registro de cómo se escribió el andamiaje. El código manda cuando una casilla quedó sin marcar y
+el trabajo ya está en el repo.
 
-**How to use this:**
-- One feature = one section. One role = one checklist item within it.
-- A role's box gets checked only when its slice actually builds/runs/tests pass — not when the
-  code is merely written. Match the verification bar the scaffold itself was held to (real
-  `./gradlew` runs, not self-report).
-- "n/a this slice" means the role has nothing to do for this feature, not that it's optional.
-- Whoever (human, or an agent — Cursor background agent, a Claude Code subagent, etc.) picks up a
-  role's item should read only that item plus the shared `Destination`/interface contracts it
-  depends on — not the other roles' in-progress work. That boundary is what makes parallel work
-  safe; see the roles conversation in project history for why.
-- Update this file in the same commit as the work it tracks.
+Lo que quedó abierto está en los issues #9 (esquema local y caché offline del historial de
+reservas) y #27 (backend en Supabase).
 
 ---
 
