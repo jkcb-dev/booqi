@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
+    alias(libs.plugins.sqldelight)
 }
 
 kotlin {
@@ -41,6 +42,15 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+        }
+    }
+}
+
+// Generates the schema in `src/commonMain/sqldelight` that the platform drivers above open.
+sqldelight {
+    databases {
+        create("BookingHistoryDatabase") {
+            packageName.set("corp.khin.solutions.booqi.core.database")
         }
     }
 }

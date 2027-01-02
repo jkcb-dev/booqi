@@ -1,0 +1,51 @@
+-- Local copy of a Customer's bookings (#9). One row is one Booking, so column names and
+-- nullability follow domain/.../model/Booking.kt, not the Postgres bookings table.
+--
+-- deliveryAddress, reason and rating are flattened into their own columns; when the object is
+-- absent, all of its columns are NULL.
+--   status      BookingStatus name
+--   reasonCode  ReasonCode.storageCode
+--   scheduledAt ISO-8601 LocalDateTime text, which sorts correctly as text
+--   requestedAt, respondedAt, completedAt
+--               ISO-8601 Instant text. Never ORDER BY these: fractional seconds break text order.
+--
+-- INTEGER columns are read as Long: mapping them to Int would need column adapters.
+
+CREATE TABLE cachedBooking (
+  id TEXT NOT NULL PRIMARY KEY,
+  providerId TEXT NOT NULL,
+  serviceId TEXT NOT NULL,
+  customerId TEXT NOT NULL,
+  scheduledAt TEXT NOT NULL,
+  durationMinutesSnapshot INTEGER NOT NULL,
+  priceCentsSnapshot INTEGER NOT NULL,
+  requestedAt TEXT NOT NULL,
+  status TEXT NOT NULL,
+  deliveryAddressLine TEXT,
+  deliveryAddressLat REAL,
+  deliveryAddressLng REAL,
+  customerNote TEXT,
+  reasonCode TEXT,
+  reasonNote TEXT,
+  ratingStars INTEGER,
+  ratingComment TEXT,
+  respondedAt TEXT,
+  completedAt TEXT,
+  customerNameSnapshot TEXT,
+  serviceTitleSnapshot TEXT,
+  providerNameSnapshot TEXT
+);
+
+save:
+INSERT OR REPLACE INTO cachedBooking
+VALUES ?;
+
+selectByCustomerId:
+SELECT *
+FROM cachedBooking
+WHERE customerId = ?
+ORDER BY scheduledAt, id;
+
+deleteByCustomerId:
+DELETE FROM cachedBooking
+WHERE customerId = ?;
