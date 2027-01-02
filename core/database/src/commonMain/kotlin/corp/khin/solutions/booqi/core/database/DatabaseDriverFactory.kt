@@ -7,9 +7,9 @@ import app.cash.sqldelight.db.SqlSchema
 /**
  * Platform-agnostic capability to open a [SqlDriver] for a given SQLDelight-generated schema.
  *
- * Deliberately schema-agnostic: the concrete `.sq` files and generated `Database` class belong to
- * whichever `data`-layer datasource actually owns that table (a `core:database`-wide schema would
- * violate the module's job, which is only "how do we get a driver on this platform").
+ * The interface itself stays schema-agnostic. The `.sq` files and the generated `Database` classes
+ * live in `core:database`, and the datasources that read and write them belong to `data`. The first
+ * schema is [BookingHistoryDatabase], opened with [openBookingHistoryDatabase].
  *
  * Bound to its platform implementation via Koin (`androidModule` provides the `Context`-backed
  * impl, `iosModule` provides the plain one) rather than expect/actual, since the Android driver
@@ -19,3 +19,13 @@ import app.cash.sqldelight.db.SqlSchema
 interface DatabaseDriverFactory {
     fun createDriver(schema: SqlSchema<QueryResult.Value<Unit>>, databaseName: String): SqlDriver
 }
+
+/** On-device file that holds the cachedBooking table. */
+const val BOOKING_HISTORY_DATABASE_NAME: String = "booking_history.db"
+
+/** Opens the local booking-history database with this platform's driver. */
+fun DatabaseDriverFactory.openBookingHistoryDatabase(
+    databaseName: String = BOOKING_HISTORY_DATABASE_NAME,
+): BookingHistoryDatabase = BookingHistoryDatabase(
+    createDriver(BookingHistoryDatabase.Schema, databaseName),
+)
